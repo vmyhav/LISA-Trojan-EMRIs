@@ -1,0 +1,154 @@
+\documentclass[12pt]{report}
+
+\usepackage[latin2]{inputenc}
+\usepackage{amsmath}
+\usepackage[pdftex]{graphicx}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+%\usepackage{fancyhdr}
+\usepackage[left=1.5in]{geometry}
+\usepackage{geometry}
+%\pagestyle{fancyplain}
+\usepackage{wrapfig}
+\usepackage{setspace}
+\usepackage{epsfig}
+\usepackage{color}
+\usepackage{tikz}
+\usepackage{UVMThesis Style-March2016}
+\usepackage{cancel}
+\usepackage{float}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{hyperref}
+
+% ==================================
+% Set up title page
+% ==================================
+%\includeonly{Chapterfour}
+\includeonly{Appendix}
+\title{Resonant Trojan EMRIs with LISA}
+\author{Vanessa Myhaver}
+\defensedate{March 21st, 2022}
+\thesis
+%\mastersci                          %% this is the only speciality defined.
+%\gradyear{2014}        %%The year in which the degree will be conferred
+\maygrad                           %% \maygrad or \octgrad or \marchgrad
+\advisor{Christopher Danforth, Ph.D.}
+\chair{William Louisos, Ph.D.}
+\readerone{Jeremy Schnittman, Ph.D.}
+\readertwo{Peter Sheridan Dodds, Ph.D.}
+%\readertwo{Adrian Del Maestro, Ph.D.}
+\dean{Cynthia J. Forehand, Ph.D.}
+
+\begin{document}
+
+\maketitle 
+%\makeacceptance
+%\pagenumbering{roman}
+
+\begin{abstract}
+%\section*{}\label{sec:Abstract} 
+\input{sections/abstract.tex}
+\pagenumbering{roman}
+\end{abstract}
+
+\begin{acknowledgements}
+\input{sections/acknowledgements.tex}
+\end{acknowledgements}
+
+\tableofcontents
+\newpage
+
+
+\listoffigures
+\newpage
+
+%\listoftables
+%\newpage
+
+\doublespacing
+%\include{LaneChapter1}
+%\section*{Introduction}%\label{sec:conclusion}
+\begin{introduction} \label{intro}
+\doublespacing
+\pagenumbering{arabic}
+\input{sections/introduction.tex}
+\end{introduction}
+
+\begin{relatedwork} \label{relwork}
+\doublespacing
+\input{sections/relatedwork.tex}
+\end{relatedwork}
+
+\begin{methods} \label{methods}
+\doublespacing
+\input{sections/methods.tex}
+\end{methods}
+
+\begin{results} \label{results}
+\doublespacing
+\input{sections/results.tex}
+\end{results}
+
+
+\begin{conclusion} \label{concl}
+\doublespacing
+\input{sections/conclusion.tex}
+\end{conclusion}
+
+\newpage
+
+
+%\include{LaneChapter1}
+%\include{LaneChapter2}
+%\include{LaneChapter3}
+%\include{LaneChapter4}
+%\include{LaneChapter5}
+%\include{LaneChapter6}
+%\include{LaneAppendix}
+
+%\bibliography{Lanebiblio}
+%\bibliographystyle{unsrt}
+
+\addcontentsline{toc}{chapter}{Bibliography}
+\singlespacing
+\bibliographystyle{unsrtabbrv}
+\bibliography{references}
+
+\newpage
+%\appendix
+\renewcommand{\thechapter}{A}
+\chapter{Appendix}
+%\addcontentsline{toc}{chapter}{Appendix}
+\renewcommand{\thesection}{A\arabic{section}}
+\newpage
+\section{Bonetti, et al. Numerical Validation} \label{bonn_appendix}
+%\renewcommand{\thesection}{A\arabic{section}}
+
+\begin{figure}[th!] 
+    %\label{appendix:1}
+    \setcounter{figure}{0} \renewcommand{\thefigure}{S\arabic{figure}}
+    \centering
+    \includegraphics[width=\columnwidth]{sections/figures/bonetti_fig6.png} \caption{Bonetti, et al. Figure 6, showing the relative separation (upper panels), circularity (middle panels) and inclination (lower panels) for the inner binary of a hierarchical triplet such that $m_1 = 10^9 M_\odot, m2 = 3 \cdot 10^8 M_\odot, m_3 = 5 \cdot 10^8 M_\odot, a_{out} = 4.43pc, e_{out} = 0.5, a_{in} = 0.44pc, e_{in} = 0.8, and i = 80^{\circ}$. The solid red line in the separation plot is $a_{in}$. The left figures show quadruple precision calculation and the right figures show double precision calculation \cite{bonetti_post-newtonian_2016}. This figure compares to Figure \ref{Bfig6} displaying qualitatively identical results.}
+    \label{bonetti6_app}
+\end{figure}
+\newpage
+\begin{figure}[th!] 
+    \centering
+    \renewcommand{\thefigure}{S\arabic{figure}}
+    \includegraphics[width=\columnwidth]{sections/figures/bonetti_fig7.png} \caption{Bonetti, et al. Figure 7, showing the relative separation (upper panels), circularity (middle panels) and inclination (lower panels) for the inner binary of a hierarchical triplet such that $m_1 = 10^9 M_\odot, m2 = 3 \cdot 10^8 M_\odot, m_3 = 5 \cdot 10^8 M_\odot, a_{out} = 4.43pc, e_{out} = 0.5, a_{in} = 0.44pc, e_{in} = 0, and i = 80^{\circ}$. The solid red line in the separation plot is $a_{in}$. The left figures show quadruple precision calculation and the right figures show double precision calculation \cite{bonetti_post-newtonian_2016}. This figure compares to Figure \ref{Bfig7} displaying qualitatively identical results.}
+    \label{bonetti7_app}
+\end{figure}
+
+\newpage
+\section{Torigoe, et al. Octupole Precision} \label{torigoe_appendix}
+
+\begin{figure}[th!] 
+    \centering
+    \renewcommand{\thefigure}{S\arabic{figure}}
+    \includegraphics[width=\columnwidth]{sections/figures/torigoe oct fig.png} \caption{Torigoe et al. Figure 4, showing the gravitational waveforms in arbitrary units for a binary (solid black curve) with $m_1 : m_2 = 2 : 3$ and a Lagrange solution (dotted red and dashed blue curves) with $m_1 : m_2 : m_3 = 1 : 2 : 3$. The quadrupole waveform (dash blue curve) will overlap with the binary (solid black curve) by choosing an initial phase to shift the waveform. Considering the same source, the quadrupole and octupole expansion waveform (dotted red curve) demonstrates variation from the binary (solid black curve) \cite{torigoe_gravitational_2009}.}
+    \label{torigoe_app}
+\end{figure}
+%This demonstrates that the quadrupole precision will not detect a difference between the single and Resonant Trojan EMRI, while the use of octupole precision will detect a varying waveform.
+
+\end{document} 

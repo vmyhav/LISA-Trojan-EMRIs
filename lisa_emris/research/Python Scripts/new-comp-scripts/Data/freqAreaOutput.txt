@@ -1,0 +1,366 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Created on Fri Nov  3 08:55:02 2023
+
+@author: myhaver
+"""
+
+
+# 100 orbit run
+runfile('/Users/myhaver/Documents/research/Python Scripts/LISA-Trojan-EMRIs-main/pn_emri_octupole.py', wdir='/Users/myhaver/Documents/research/Python Scripts/LISA-Trojan-EMRIs-main')
+a0 =  442580002300.80005
+center of mass pos (1):  [0. 0. 0.]
+center of mass vel (1):  [0. 0. 0.]
+center mass pos (2):  [0. 0. 0.]
+center mass vel (2):  [0. 0. 0.]
+adjusted_n:  898
+898
+898
+end f:  0.1772213413594302
+interp_len:  898
+time_len:  898
+=====H+ AMP===========
+h_len:  898
+fundamental orbital frequency:  0.0018769261347988705
+		 OF1 			 OF2 			 OF3
+total: 1.07e+10 		 4.64e+11 		 1.43e+09
+quad: 6.13e+08 		 4.61e+11 		 1.11e+09
+oct: 2.08e+06 		 7.83e+05 		 6.16e+07
+curr: 1.05e+10 		 9.51e+07 		 2.29e+07
+=====Hx AMP===========
+h_len:  898
+fundamental orbital frequency:  0.05
+		 OF1 			 OF2 			 OF3
+total: 4.36e+07 		 1.02e+07 		 0.00e+00
+quad: 1.54e+07 		 3.48e+06 		 0.00e+00
+oct: 1.67e+05 		 3.94e+04 		 0.00e+00
+curr: 5.30e+06 		 1.28e+06 		 0.00e+00
+
+
+# 20 orbit run
+runfile('/Users/myhaver/Documents/research/Python Scripts/LISA-Trojan-EMRIs-main/pn_emri_octupole.py', wdir='/Users/myhaver/Documents/research/Python Scripts/LISA-Trojan-EMRIs-main')
+a0 =  442580002300.80005
+center of mass pos (1):  [0. 0. 0.]
+center of mass vel (1):  [0. 0. 0.]
+center mass pos (2):  [0. 0. 0.]
+center mass vel (2):  [0. 0. 0.]
+adjusted_n:  1897
+interp_len:  1897
+time_len:  1897
+=====H+ AMP===========
+h_len:  1897
+fundamental orbital frequency:  0.0018738284159431776
+		 OF1 			 OF2 			 OF3
+total: 2.29e+10 		 1.03e+12 		 1.63e+09
+quad: 6.67e+08 		 1.03e+12 		 1.14e+09
+oct: 4.44e+06 		 1.73e+05 		 3.59e+08
+curr: 2.34e+10 		 7.33e+06 		 1.86e+06
+1897
+1897
+end f:  0.05
+=====Hx AMP===========
+h_len:  1897
+fundamental orbital frequency:  0.0018738284159431776
+		 OF1 			 OF2 			 OF3
+total: 7.78e+09 		 6.94e+11 		 7.40e+08
+quad: 9.27e+08 		 6.93e+11 		 4.81e+08
+oct: 7.54e+07 		 2.28e+05 		 2.44e+08
+curr: 6.17e+09 		 1.27e+06 		 2.57e+05
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    # #calculate h_plus amplitude (from frequency)
+    # # fft_h_plus = np.array(np.fft.fft(h_plus))
+    # # amp_h_plus = list(abs(fft_h_plus))
+    # fft_plus_total = np.array(np.fft.fft(h_plus[:adjusted_n-1,5,0]))
+    # fft_plus_quad = np.array(np.fft.fft(h_plus_quad[:adjusted_n-1,5,0]))
+    # fft_plus_oct = np.array(np.fft.fft(h_plus_oct[:adjusted_n-1,5,0]))
+    # fft_plus_curr = np.array(np.fft.fft(h_plus_curr[:adjusted_n-1,5,0]))
+    
+    # amp_plus_total = abs(fft_plus_total)
+    # amp_plus_quad = abs(fft_plus_quad)
+    # amp_plus_oct = abs(fft_plus_oct)
+    # amp_plus_curr = abs(fft_plus_curr)
+    
+    # # calculate area under each curve
+    # # limit_amp_plus_total = []
+    # # limit_amp_plus_quad = []
+    # # limit_amp_plus_oct = []
+    # # limit_amp_plus_curr = []
+    
+    # limit1_amp_plus_total = []
+    # limit1_amp_plus_quad = []
+    # limit1_amp_plus_oct = []
+    # limit1_amp_plus_curr = []
+    
+    # limit2_amp_plus_total = []
+    # limit2_amp_plus_quad = []
+    # limit2_amp_plus_oct = []
+    # limit2_amp_plus_curr = []
+    
+    # limit3_amp_plus_total = []
+    # limit3_amp_plus_quad = []
+    # limit3_amp_plus_oct = []
+    # limit3_amp_plus_curr = []
+    
+    
+    # for i in range(len(f)):
+    #     # if 10e-3 <= f[i] and f[i] < 10e-2:
+    #     #     limit_amp_plus_total.append( amp_plus_total[i] )
+    #     #     limit_amp_plus_quad.append( amp_plus_quad[i] )
+    #     #     limit_amp_plus_oct.append( amp_plus_oct[i] )
+    #     #     limit_amp_plus_curr.append( amp_plus_curr[i] )
+    #     if 0.5*fund_of <= f[i] and f[i] <= 1.5*fund_of:
+    #         limit1_amp_plus_total.append( amp_plus_total[i] )
+    #         limit1_amp_plus_quad.append( amp_plus_quad[i] )
+    #         limit1_amp_plus_oct.append( amp_plus_oct[i] )
+    #         limit1_amp_plus_curr.append( amp_plus_curr[i] )
+    #     if 1.5*fund_of <= f[i] and f[i] <= 2.5*fund_of:
+    #         limit2_amp_plus_total.append( amp_plus_total[i] )
+    #         limit2_amp_plus_quad.append( amp_plus_quad[i] )
+    #         limit2_amp_plus_oct.append( amp_plus_oct[i] )
+    #         limit2_amp_plus_curr.append( amp_plus_curr[i] )
+    #     if 2.5*fund_of <= f[i] and f[i] <= 3.5*fund_of:
+    #         limit3_amp_plus_total.append( amp_plus_total[i] )
+    #         limit3_amp_plus_quad.append( amp_plus_quad[i] )
+    #         limit3_amp_plus_oct.append( amp_plus_oct[i] )
+    #         limit3_amp_plus_curr.append( amp_plus_curr[i] )
+    
+    # ## using numpy Trapezoidal method
+    # # npTrap_plus_total = np.trapz( limit_amp_plus_total, limit_f )
+    # # npTrap_plus_quad = np.trapz( limit_amp_plus_quad, limit_f )
+    # # npTrap_plus_oct = np.trapz( limit_amp_plus_oct, limit_f )
+    # # npTrap_plus_curr = np.trapz( limit_amp_plus_curr, limit_f )
+    
+    # total_plus_area1 = np.trapz( limit1_amp_plus_total, limit1_f )
+    # quad_plus_area1 = np.trapz( limit1_amp_plus_quad, limit1_f )
+    # oct_plus_area1 = np.trapz( limit1_amp_plus_oct, limit1_f )
+    # curr_plus_area1 = np.trapz( limit1_amp_plus_curr, limit1_f )
+    
+    # total_plus_area2 = np.trapz( limit2_amp_plus_total, limit2_f )
+    # quad_plus_area2 = np.trapz( limit2_amp_plus_quad, limit2_f )
+    # oct_plus_area2 = np.trapz( limit2_amp_plus_oct, limit2_f )
+    # curr_plus_area2 = np.trapz( limit2_amp_plus_curr, limit2_f )
+    
+    # total_plus_area3 = np.trapz( limit3_amp_plus_total, limit3_f )
+    # quad_plus_area3 = np.trapz( limit3_amp_plus_quad, limit3_f )
+    # oct_plus_area3 = np.trapz( limit3_amp_plus_oct, limit3_f )
+    # curr_plus_area3 = np.trapz( limit3_amp_plus_curr, limit3_f )
+    
+    # # ## using scipy Trapezoidal method
+    # # spTrap_plus_total = trapezoid( limit_amp_plus_total, limit_f )
+    # # spTrap_plus_quad = trapezoid( limit_amp_plus_quad, limit_f )
+    # # spTrap_plus_oct = trapezoid( limit_amp_plus_oct, limit_f )
+    # # spTrap_plus_curr = trapezoid( limit_amp_plus_curr, limit_f )
+    
+    # # ## using scipy Simpsons rule
+    # # spSimp_plus_total = simpson( limit_amp_plus_total, limit_f )
+    # # spSimp_plus_quad = simpson( limit_amp_plus_quad, limit_f )
+    # # spSimp_plus_oct = simpson( limit_amp_plus_oct, limit_f )
+    # # spSimp_plus_curr = simpson( limit_amp_plus_curr, limit_f )
+    
+    
+    # print("=====H+ AMP===========")
+    # print("\t\t OF1 \t\t\t OF2 \t\t\t OF3")
+    # print("total: {:.2e} \t\t {:.2e} \t\t {:.2e}".format(total_plus_area1, total_plus_area2, total_plus_area3) )
+    # print("quad: {:.2e} \t\t {:.2e} \t\t {:.2e}".format(quad_plus_area1, quad_plus_area2, quad_plus_area3) )
+    # print("oct: {:.2e} \t\t {:.2e} \t\t {:.2e}".format(oct_plus_area1, oct_plus_area2, oct_plus_area3) )
+    # print("curr: {:.2e} \t\t {:.2e} \t\t {:.2e}".format(curr_plus_area1, curr_plus_area2, curr_plus_area3) )
+    # # print("\t\t np.trapz \t scipy.trapezoid \t scipy.simpson")
+    # # print("total: ", npTrap_plus_total, "\t", spTrap_plus_total, "\t", spSimp_plus_total )
+    # # print("quad: ", npTrap_plus_quad, "\t", spTrap_plus_quad, "\t", spSimp_plus_quad )
+    # # print("oct: ", npTrap_plus_oct, "\t", spTrap_plus_oct, "\t", spSimp_plus_oct )
+    # # print("curr: ", npTrap_plus_curr, "\t", spTrap_plus_curr, "\t", spSimp_plus_curr )
+    
+    # # #plot H+ libration frequency
+    # # plt.loglog(f, amp_plus_total)
+    # # plt.title("H+ Total Amplitude")
+    # # plt.ylabel('Amplitude (cm)') #units?
+    # # plt.xlabel('Frequency (Hz)')
+    # # plt.show()
+    
+    # # plt.loglog(f, amp_plus_quad)
+    # # plt.title("H+ Quad Amplitude")
+    # # plt.ylabel('Amplitude (cm)') #units?
+    # # plt.xlabel('Frequency (Hz)')
+    # # plt.show()
+    
+    # # plt.loglog(f, amp_plus_oct)
+    # # plt.title("H+ Octupole Amplitude")
+    # # plt.ylabel('Amplitude (cm)') #units?
+    # # plt.xlabel('Frequency (Hz)')
+    # # plt.show()
+    
+    # # plt.loglog(f, amp_plus_curr)
+    # # plt.title("H+ Current Amplitude")
+    # # plt.ylabel('Amplitude (cm)') #units?
+    # # plt.xlabel('Frequency (Hz)')
+    # # plt.show()
+    
+    # plt.loglog(f, amp_plus_total, label='total')
+    # plt.loglog(f, amp_plus_quad, label='quad')
+    # plt.loglog(f, amp_plus_oct, label='oct')
+    # plt.loglog(f, amp_plus_curr, label='curr')
+    # plt.title("H+ Amplitude")
+    # plt.ylabel('Amplitude (cm)') #units?
+    # plt.xlabel('Frequency (Hz)')
+    # plt.legend()
+    # plt.show()
+    
+    # #calculate h_cross amplitude (from frequency)
+    # # fft_h_cross = np.array(np.fft.fft(h_cross))
+    # # amp_h_cross = list(abs(fft_h_cross))
+    # fft_cross_total = np.array(np.fft.fft(h_cross[:adjusted_n-1,5,0]))
+    # fft_cross_quad = np.array(np.fft.fft(h_cross_quad[:adjusted_n-1,5,0]))
+    # fft_cross_oct = np.array(np.fft.fft(h_cross_oct[:adjusted_n-1,5,0]))
+    # fft_cross_curr = np.array(np.fft.fft(h_cross_curr[:adjusted_n-1,5,0]))
+    
+    # amp_cross_total = abs(fft_cross_total)
+    # amp_cross_quad = abs(fft_cross_quad)
+    # amp_cross_oct = abs(fft_cross_oct)
+    # amp_cross_curr = abs(fft_cross_curr)
+    
+    # # calculate area under each curve
+    # # limit_amp_cross_total = []
+    # # limit_amp_cross_quad = []
+    # # limit_amp_cross_oct = []
+    # # limit_amp_cross_curr = []
+    
+    # limit1_amp_cross_total = []
+    # limit1_amp_cross_quad = []
+    # limit1_amp_cross_oct = []
+    # limit1_amp_cross_curr = []
+    
+    # limit2_amp_cross_total = []
+    # limit2_amp_cross_quad = []
+    # limit2_amp_cross_oct = []
+    # limit2_amp_cross_curr = []
+    
+    # limit3_amp_cross_total = []
+    # limit3_amp_cross_quad = []
+    # limit3_amp_cross_oct = []
+    # limit3_amp_cross_curr = []
+    
+    
+    # for i in range(len(f)):
+    #     # if 10e-3 <= f[i] and f[i] < 10e-2:
+    #     #     limit_amp_cross_total.append( amp_cross_total[i] )
+    #     #     limit_amp_cross_quad.append( amp_cross_quad[i] )
+    #     #     limit_amp_cross_oct.append( amp_cross_oct[i] )
+    #     #     limit_amp_cross_curr.append( amp_cross_curr[i] )
+    #     if 0.5*fund_of <= f[i] and f[i] <= 1.5*fund_of:
+    #         limit1_amp_cross_total.append( amp_cross_total[i] )
+    #         limit1_amp_cross_quad.append( amp_cross_quad[i] )
+    #         limit1_amp_cross_oct.append( amp_cross_oct[i] )
+    #         limit1_amp_cross_curr.append( amp_cross_curr[i] )
+    #     if 1.5*fund_of <= f[i] and f[i] <= 2.5*fund_of:
+    #         limit2_amp_cross_total.append( amp_cross_total[i] )
+    #         limit2_amp_cross_quad.append( amp_cross_quad[i] )
+    #         limit2_amp_cross_oct.append( amp_cross_oct[i] )
+    #         limit2_amp_cross_curr.append( amp_cross_curr[i] )
+    #     if 2.5*fund_of <= f[i] and f[i] <= 3.5*fund_of:
+    #         limit3_amp_cross_total.append( amp_cross_total[i] )
+    #         limit3_amp_cross_quad.append( amp_cross_quad[i] )
+    #         limit3_amp_cross_oct.append( amp_cross_oct[i] )
+    #         limit3_amp_cross_curr.append( amp_cross_curr[i] )
+    
+    # ## using numpy Trapezoidal method
+    # # npTrap_cross_total = np.trapz( limit_amp_cross_total, limit_f )
+    # # npTrap_cross_quad = np.trapz( limit_amp_cross_quad, limit_f )
+    # # npTrap_cross_oct = np.trapz( limit_amp_cross_oct, limit_f )
+    # # npTrap_cross_curr = np.trapz( limit_amp_cross_curr, limit_f )
+    
+    # total_cross_area1 = np.trapz( limit1_amp_cross_total, limit1_f )
+    # quad_cross_area1 = np.trapz( limit1_amp_cross_quad, limit1_f )
+    # oct_cross_area1 = np.trapz( limit1_amp_cross_oct, limit1_f )
+    # curr_cross_area1 = np.trapz( limit1_amp_cross_curr, limit1_f )
+    
+    # total_cross_area2 = np.trapz( limit2_amp_cross_total, limit2_f )
+    # quad_cross_area2 = np.trapz( limit2_amp_cross_quad, limit2_f )
+    # oct_cross_area2 = np.trapz( limit2_amp_cross_oct, limit2_f )
+    # curr_cross_area2 = np.trapz( limit2_amp_cross_curr, limit2_f )
+    
+    # total_cross_area3 = np.trapz( limit3_amp_cross_total, limit3_f )
+    # quad_cross_area3 = np.trapz( limit3_amp_cross_quad, limit3_f )
+    # oct_cross_area3 = np.trapz( limit3_amp_cross_oct, limit3_f )
+    # curr_cross_area3 = np.trapz( limit3_amp_cross_curr, limit3_f )
+    
+    # # ## using scipy Trapezoidal method
+    # # spTrap_cross_total = trapezoid( limit_amp_cross_total, limit_f )
+    # # spTrap_cross_quad = trapezoid( limit_amp_cross_quad, limit_f )
+    # # spTrap_cross_oct = trapezoid( limit_amp_cross_oct, limit_f )
+    # # spTrap_cross_curr = trapezoid( limit_amp_cross_curr, limit_f )
+    
+    # # ## using scipy Simpsons rule
+    # # spSimp_cross_total = simpson( limit_amp_cross_total, limit_f )
+    # # spSimp_cross_quad = simpson( limit_amp_cross_quad, limit_f )
+    # # spSimp_cross_oct = simpson( limit_amp_cross_oct, limit_f )
+    # # spSimp_cross_curr = simpson( limit_amp_cross_curr, limit_f )
+    
+    
+    # print("=====Hx AMP===========")
+    # print("\t\t OF1 \t\t\t OF2 \t\t\t OF3")
+    # print("total: {:.2e} \t\t {:.2e} \t\t {:.2e}".format(total_cross_area1, total_cross_area2, total_cross_area3) )
+    # print("quad: {:.2e} \t\t {:.2e} \t\t {:.2e}".format(quad_cross_area1, quad_cross_area2, quad_cross_area3) )
+    # print("oct: {:.2e} \t\t {:.2e} \t\t {:.2e}".format(oct_cross_area1, oct_cross_area2, oct_cross_area3) )
+    # print("curr: {:.2e} \t\t {:.2e} \t\t {:.2e}".format(curr_cross_area1, curr_cross_area2, curr_cross_area3) )
+    
+    # # print("\t\t np.trapz \t scipy.trapezoid \t scipy.simpson")
+    # # print("total: ", npTrap_cross_total, "\t", spTrap_cross_total, "\t", spSimp_cross_total )
+    # # print("quad: ", npTrap_cross_quad, "\t", spTrap_cross_quad, "\t", spSimp_cross_quad )
+    # # print("oct: ", npTrap_cross_oct, "\t", spTrap_cross_oct, "\t", spSimp_cross_oct )
+    # # print("curr: ", npTrap_cross_curr, "\t", spTrap_cross_curr, "\t", spSimp_cross_curr )
+    
+    # # #plot Hx libration frequency
+    # # plt.loglog(f, amp_cross_total)
+    # # plt.title("Hx Total Amplitude")
+    # # plt.ylabel('Amplitude (cm)') #units?
+    # # plt.xlabel('Frequency (Hz)')
+    # # plt.show()
+    
+    # # plt.loglog(f, amp_cross_quad)
+    # # plt.title("Hx Quad Amplitude")
+    # # plt.ylabel('Amplitude (cm)') #units?
+    # # plt.xlabel('Frequency (Hz)')
+    # # plt.show()
+    
+    # # plt.loglog(f, amp_cross_oct)
+    # # plt.title("Hx Octupole Amplitude")
+    # # plt.ylabel('Amplitude (cm)') #units?
+    # # plt.xlabel('Frequency (Hz)')
+    # # plt.show()
+    
+    # # plt.loglog(f, amp_cross_curr)
+    # # plt.title("Hx Current Amplitude")
+    # # plt.ylabel('Amplitude (cm)') #units?
+    # # plt.xlabel('Frequency (Hz)')
+    # # plt.show()
+    
+    # plt.loglog(f, amp_cross_total, label='total')
+    # plt.loglog(f, amp_cross_quad, label='quad')
+    # plt.loglog(f, amp_cross_oct, label='oct')
+    # plt.loglog(f, amp_cross_curr, label='curr')
+    # plt.title("Hx Amplitude")
+    # plt.ylabel('Amplitude (cm)') #units?
+    # plt.xlabel('Frequency (Hz)')
+    # plt.legend()
+    # plt.show()
+    
+    # return f;

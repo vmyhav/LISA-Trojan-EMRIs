@@ -1,0 +1,51 @@
+25 orbits Fundamental/Circular Troj vs. Sing:
+
+max(amp_quad_troj)
+Out[12]: 5.881597268777293e-19
+
+max(amp_quad_sing)
+Out[13]: 1.117537700947613e-18
+
+
+
+
+NEW W/ 2*DF*H_TILDA:
+
+max(h_char_troj)
+Out[13]: 8.794724090730913e-23
+
+max(h_char_sing)
+Out[14]: 1.6706086728592166e-22
+
+
+
+
+50 orbits Fundamental/Circular Troj vs. Sing:
+
+max(amp_quad_troj)
+Out[8]: 1.175220474132256e-18
+
+max(amp_quad_sing)
+Out[9]: 2.2328299827009758e-18
+
+
+
+
+NEW W/ 2*DF*H_TILDA:
+
+max(h_char_troj)
+Out[16]: 8.792249904276674e-23
+
+max(h_char_sing)
+Out[17]: 1.6701197150263782e-22
+
+
+
+
+
+
+
+200 Orbit Fundamental/Circular Troj vs. Sing:
+
+sm-axis slopes (dot(a)): 	 trojan = -3.85169e-05 	 single = -1.47687e-04
+eccen slopes (dot(e)): 	         trojan = -6.70883e-08 	 single = -7.37551e-10

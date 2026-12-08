@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Created on Fri Jun 10 13:31:04 2022
+
+@author: vmyhaver
+"""
+
+
+
+plt.figure(1)
+plt.plot(new_time, avg_ecc_list)
+#plt.plot(new_time, m_ecc*new_time + b_ecc,  label='polyfit')
+#plt.plot(time, ecc_slope*time + b_ecc, label='max/min')
+plt.title("avg rad ecc")
+#plt.legend()
+plt.ylabel('eccen') #units?
+plt.xlabel('time (sec)')
+plt.show()
+ 
+plt.figure(1)
+plt.plot(new_time, avg_sma_list)
+#plt.plot(new_time, m_sma*new_time + b_sma,  label='polyfit')
+#plt.plot(time, sma_slope*time + b_sma, label='max/min')
+plt.title("avg rad sma")
+#plt.legend()
+plt.ylabel('sma') #units?
+plt.xlabel('time (sec)')
+plt.show()
+ 
+plt.figure(1)
+plt.plot(new_time, avg_phi_ecc_list)
+#plt.plot(new_time, m_ecc*new_time + b_ecc,  label='polyfit')
+#plt.plot(time, ecc_slope*time + b_ecc, label='max/min')
+#plt.title("")
+plt.title("avg phi23 ecc")
+#plt.legend()
+plt.ylabel('eccen_phi') #units?
+plt.xlabel('time (sec)')
+plt.show()
+ 
+# plt.figure(1)
+# plt.plot(new_time, avg_phi_sma_list)
+# #plt.plot(new_time, m_sma*new_time + b_sma,  label='polyfit')
+# #plt.plot(time, sma_slope*time + b_sma, label='max/min')
+# #plt.title("")
+# #plt.legend()
+# plt.ylabel('sma_phi') #units?
+# plt.xlabel('time (sec)')
+# plt.show()
+ 
+plt.figure(1)
+plt.plot(new_time, avg_phi2_ecc_list)
+#plt.plot(new_time, m_ecc*new_time + b_ecc,  label='polyfit')
+#plt.plot(time, ecc_slope*time + b_ecc, label='max/min')
+#plt.title("")
+#plt.legend()
+plt.title("avg phi2 ecc")
+plt.ylabel('eccen_phi') #units?
+plt.xlabel('time (sec)')
+plt.show()
+ 
+plt.figure(1)
+plt.plot(new_time, avg_phi3_ecc_list)
+#plt.plot(new_time, m_ecc*new_time + b_ecc,  label='polyfit')
+#plt.plot(time, ecc_slope*time + b_ecc, label='max/min')
+#plt.title("")
+#plt.legend()
+plt.title("avg phi3 ecc")
+plt.ylabel('eccen_phi') #units?
+plt.xlabel('time (sec)')
+plt.show()
+ 
+ 
+## plot angles ##
+ 
+#calculate angle between mass2 and mass3
+delta_phi_23 = np.zeros(n+1) #[0] * (n+1)
+total_angle_M2_M3 = 0
+for i in range(n+1):
+  dot_product = np.dot(position[i][1], position[i][2])
+  cos_angle = dot_product / (np.linalg.norm(position[i][1]) * np.linalg.norm(position[i][2]))
+  temp_angle = np.arccos(cos_angle)
+  delta_phi_23[i] = temp_angle #*(180.0/math.pi)
+  #total_angle_M2_M3 += temp_angle
+#average_M2_M3 = total_angle_M2_M3 / t_final
+#print("average angle between mass2 and mass3:", average_M2_M3)
+ 
+ 
+#delta_phi20 = np.zeros(n+1)
+#delta_phi30 = np.zeros(n+1)
+ 
+#delta_phi2 = np.zeros(n+1)
+#delta_phi3 = np.zeros(n+1)
+ 
+# for i in range(n+1):
+#     #delta_phi20[i] = np.arctan(position[i][1][1]/position[i][1][0])
+#     #delta_phi30[i] = np.arctan(position[i][2][1]/position[i][2][0])
+#     delta_phi2[i] = np.arctan2(corot_pos2[i][1],corot_pos2[i][0])
+#     delta_phi3[i] = np.arctan2(corot_pos3[i][1],corot_pos3[i][0])
+#     np.arctan
+ 
+delta_phi2 = np.arctan2(corot_pos2[:,1],corot_pos2[:,0])
+delta_phi3 = np.arctan2(corot_pos3[:,1],corot_pos3[:,0])
+   
+
+phi2_m, phi2_b = np.polyfit(time, delta_phi2, 1)
+phi3_m, phi3_b = np.polyfit(time, delta_phi3, 1)
+ 
+phi2_lin_trend = phi2_m*time + phi2_b
+phi3_lin_trend = phi3_m*time + phi3_b
+ 
+ 
+ 
+adjusted_delta_phi2 = [a - b for a, b in zip(delta_phi2, phi2_lin_trend)]
+adjusted_delta_phi3 = [a - b for a, b in zip(delta_phi3, phi3_lin_trend)]
+ 
+plt.figure(1)
+plt.plot(time, delta_phi_23)
+#plt.plot(time, phi_m*time + phi_b)
+plt.title("delta phi 23")
+plt.ylabel('Phi (rad)')
+plt.xlabel('time (s)')
+plt.show()
+ 
+# plt.figure(1)
+# plt.plot(time, delta_phi20)
+# #plt.plot(time, phi2_m*time + phi2_b)
+# plt.ylabel('Phi (rad)')
+# plt.xlabel('time (s)')
+# plt.show()
+ 
+# plt.figure(1)
+# plt.plot(time, delta_phi30)
+# #plt.plot(time, phi3_m*time + phi3_b)
+# plt.ylabel('Phi (rad)')
+# plt.xlabel('time (s)')
+# plt.show()
+ 
+# plt.figure(1)
+# plt.plot(time, delta_phi2)
+# plt.plot(time, phi2_m*time + phi2_b)
+# plt.ylabel('Phi (rad)')
+# plt.xlabel('time (s)')
+# plt.show()
+ 
+plt.figure(1)
+plt.plot(time, adjusted_delta_phi2)
+#plt.plot(time, phi2_m*time + phi2_b)
+plt.title("delta phi 2")
+plt.ylabel('Phi (rad)')
+plt.xlabel('time (s)')
+plt.show()
+ 
+# plt.figure(1)
+# plt.plot(time, delta_phi3)
+# plt.plot(time, phi3_m*time + phi3_b)
+# plt.ylabel('Phi (rad)')
+# plt.xlabel('time (s)')
+# plt.show()
+ 
+plt.figure(1)
+plt.plot(time, adjusted_delta_phi3)
+#plt.plot(time, phi2_m*time + phi2_b)
+plt.title("delta phi 3")
+plt.ylabel('Phi (rad)')
+plt.xlabel('time (s)')
+plt.show()
+ 
+ 
+phi2_max = max(adjusted_delta_phi2)
+phi2_min = min(adjusted_delta_phi2)
+ecc_phi2 = (phi2_max - phi2_min)/(2.0*math.pi)
+ 
+phi3_max = max(adjusted_delta_phi3)
+phi3_min = min(adjusted_delta_phi3)
+ecc_phi3 = (phi3_max - phi3_min)/(2.0*math.pi)
+ 
+print('ecc_phi2', ecc_phi2)
+print('ecc_phi3', ecc_phi3)
+ 
+mins_phi = argrelextrema(np.array(delta_phi_23), np.less)
+first_min = mins_phi[0][0]
+#print(mins_phi)
+phi_adjust = copy.copy(delta_phi_23.tolist())
+temp_phi = delta_phi_23[:first_min-1]
+ 
+for i in mins_phi[0]:
+    #temp_phi = angle_M2_M3[:i-1]
+    phi_adjust = phi_adjust[:i] + [x + (2.0*math.pi) for x in phi_adjust[i:]] #phi_adjust[i:]*(2.0*math.pi)
+   
+phi2_m, phi2_b = np.polyfit(time, phi_adjust, 1)
+plt.figure(1)
+plt.plot(time, phi_adjust)
+plt.plot(time, phi2_m*time + phi2_b)
+plt.ylabel('Phi (rad)')
+plt.xlabel('time (s)')
+plt.show()

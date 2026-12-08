@@ -1,0 +1,215 @@
+\newpage
+\section{Equations of Motion} \label{eq_mot}
+In the scope of this paper, we present numerous EMRI systems with varying initial conditions. For our three--body EMRI system we define the central, supermassive black hole to have mass $m_1$, the analogous Jupiter, stellar--mass black hole to have mass $m_2$, and the Lagrange stellar--mass black hole to have mass $m_3$. For the simulated two--body, Single EMRI system comparison we define $m_3$ to be negligible, but otherwise employ the identical equations and methods. Let $G$ represent the gravitational constant and $c$ be the speed of light. With coordinates $(x,y,z)$, we set each body's position as $\Vec{x}_\alpha$, velocity as $\Vec{v}_\alpha = \dot{\Vec{x}}_\alpha$, and linear momentum as $\Vec{p}_\alpha = m_\alpha \cdot \Vec{v}_\alpha$ such that $\alpha = 1,2,3$ for each body $\alpha$. This general formulation of the equations of motion would easily allow for additional particles beyond $N=3$.
+
+The Hamiltonian expansion of our black hole system including the Newtonian ($H_0)$, 1PN ($H_1)$, and dissipative 2.5PN ($H_{2.5})$ terms, is defined as
+\cite{bonetti_post-newtonian_2016}, \cite{amaro-seoane_intermediate_2007}, \cite{seto_relativistic_2012},
+\cite{will_gravity_2016}
+\begin{align}
+    H = H_0 + \frac{1}{c^2} H_1 + \frac{1}{c^4}H_2 + \frac{1}{c^5} H_{2.5}.
+\end{align} \label{eq:1}
+By taking the partial derivative of $H$, we result in the equations of motion for each black hole $\alpha$ \cite{schafer_gravitational_1985}, \cite{bonetti_post-newtonian_2016}, \cite{seto_relativistic_2012}, \cite{koenigsdoerffer_binary_2003}
+\begin{align} \label{eqns_motion2}
+    \dot{\Vec{x}}_\alpha &= \sum_i \frac{\partial H_i}{\partial \Vec{p}_{\alpha}} \\ \label{eqns_motion3}
+    \dot{\Vec{p}}_\alpha &= - \sum_i \frac{\partial H_i}{\partial \Vec{x}_{\alpha}}.
+\end{align}
+In the Hamiltonian expansion, the Newtonian term $H_0$ is given by \cite{seto_relativistic_2010}, \cite{bonetti_post-newtonian_2016}, \cite{will_gravity_2016}
+\begin{align}
+    H_0 = \frac{1}{2} \sum_{\alpha} \frac{|\Vec{p}_{\alpha}|^2}{m_{\alpha}} - \frac{G}{2} \sum_{\alpha} \sum_{\beta \neq \alpha} \frac{m_{\alpha}m_{\beta}}{r_{\alpha\beta}}
+\end{align}
+which takes into consideration the gravitational pull of each massed--body. The post-Newtonian equations of motion take general-relativity into account, such that first post-Newtonian (1PN) and second post-Newtonian (2PN) terms introduce different relativistic corrections to the equations of motion. As both the 1PN and 2PN terms conserve energy and angular momentum, but the 2PN includes secondary order terms, we do not include the 2PN term within this paper. However, as the 1PN is the leading order conservative post--Newtonian term, we do account for the 1PN term $H_1$ defined by \cite{seto_relativistic_2010}, \cite{bonetti_post-newtonian_2016}, \cite{yamada_triangular_2012}, \cite{will_gravity_2016}
+\begin{align}
+    H_1 = &- \frac{1}{8} \sum_{\alpha} m_{\alpha} \left( \frac{|\Vec{p}_{\alpha}|^2}{m_{\alpha}^2} \right)^2 \nonumber \\
+    &- \frac{G}{4} \sum_{\alpha} \sum_{\beta \neq \alpha} \frac{1}{r_{\alpha \beta}} \left[ 6 \frac{m_{\beta}}{m_{\alpha}}|\Vec{p}_{\alpha}|^2 - 7 \Vec{p}_{\alpha} \cdotp \Vec{p}_{\beta} - (\Vec{n}_{\alpha\beta} \cdotp \Vec{p}_{\alpha})(\Vec{n}_{\alpha\beta} \cdotp \Vec{p}_{\beta}) \right] \nonumber \\
+    &+ \frac{G^2}{2} \sum_{\alpha} \sum_{\beta \neq \alpha} \sum_{\gamma \neq \alpha} \frac{m_{\alpha}m_{\beta}m_{\gamma}}{r_{\alpha\beta}r_{\alpha\gamma}}
+\end{align}
+where $r_{\alpha \beta}$ and $\Vec{n}_{\alpha \beta}$ are
+\begin{align}
+    r_{\alpha \beta} &= | \Vec{r}_{\alpha \beta} | \\
+    \Vec{n}_{\alpha \beta} &= \frac{\Vec{r}}{r_{\alpha\beta}}
+\end{align}
+such that
+\begin{align}
+    \Vec{r}_{\alpha \beta} = \Vec{x}_\alpha - \Vec{x}_\beta.
+\end{align}
+Considering only the Newtonian and 1PN terms thus far, we test the numerical accuracy of our simulation, showing the three--body system conserves energy and angular momentum. The inclusion of the dissipative 2.5PN term takes into account the system's loss of energy and angular momentum through gravitational radiation emission. To model the inspiral phase of an EMRI system, this term is required. The 2.5PN term is given by \cite{bonetti_post-newtonian_2016}, \cite{koenigsdoerffer_binary_2003} \cite{kidder_coalescing_1995}
+\begin{align} \label{2.5PN}
+    H_{2.5} = \frac{G}{45} \chi^{ij} (\Vec{x}_{\alpha},\Vec{p}_{\alpha}) \dot{\chi}_{ij}(\Vec{x}_{\alpha},\Vec{p}_{\alpha})
+\end{align}
+where
+\begin{align}
+    \chi_{ij}(\Vec{x}_{\alpha},\Vec{p}_{\alpha}) &= \sum_{\alpha} \frac{2}{m_{\alpha}} (|\Vec{p}_{\alpha}|^2 \delta_{ij} - 3p_{\alpha,i})p_{\alpha,j}) \nonumber \\
+    &+ \sum_{\alpha} \sum_{\beta \neq \alpha} \frac{G m_{\alpha}m_{\beta}}{r_\alpha\beta} (3 n_{\alpha\beta, i}n_{\alpha\beta, j} - \delta_{ij}) \label{chi}
+\end{align}
+and
+\begin{align}
+    \dot{\chi}_{ij}(\Vec{x}_{\alpha},\Vec{p}_{\alpha}) &= \sum_{\alpha} \frac{2}{m_{\alpha}} \left[ 2(\dot{\Vec{p}}_{\alpha} \cdotp \Vec{p}_{\alpha}) \delta_{ij} - 3 (\dot{p}_{\alpha i} p_{\alpha j} + p_{\alpha i}\dot{p}_{\alpha j}) \right] \nonumber \\
+    &+ \sum_{\alpha} \sum_{\beta \neq \alpha} \frac{G m_{\alpha}m_{\beta}}{r^2_{\alpha \beta}} \left[ \right. 3(\dot{r_{\alpha \beta i}} n_{\alpha \beta j} + n_{\alpha \beta i} \dot{r}_{\alpha \beta j}) \nonumber \\
+    &+ (\Vec{n_{\alpha \beta}} \cdotp \dot{\Vec{r}}_{\alpha \beta})(\delta_{ij} - 9 n_{\alpha \beta i} n_{\alpha \beta j}) \left. \right] \label{chidot}
+\end{align}
+such that $i,j$ are the $i$-th and $j$-th coordinates of the $\alpha$-th body, and $\delta_{ij}$ represents the Kronecker delta function. With the inclusion of this term, the system no longer conserves energy and angular momentum. We validate the loss of energy by the system in Section \ref{num_valid} of this paper.
+
+
+
+\section{Adaptive Runge-Kutta-Fehlberg}
+In order to approximate the equations of motion, we use the adaptive Runge--Kutta--Fehlberg Order 4/5 (RKF45) numerical integration method \cite{sauer_numerical_2018}. This method uses an order 4/5 embedded Runge-Kutta pair to readjust the step--size at every time--step in order to control error and ensure numerical accuracy within the approximation. As the numerical solution to the equations of motion varies between periods of fast and slow numerical change due to libration of the two stellar--mass black holes and the system's inspiral, the adaptive step--size adjusts for smaller step--sizes with periods of fast change, and larger step--sizes with periods of slow change.
+
+The Runge--Kutta Method is an iterative--method used to approximate the solution of ordinary differential equations using only the initial conditions of a system. The RKF45 method uses the fourth--order Runge--Kutta to approximate the solution while using the fifth--order Runge--Kutta as an error estimator to determine the error produced by the fourth--order method. By setting an error tolerance, the estimator is used to determine the error produced by the current step--size to adjust as needed.
+
+Let us choose an initial time $t(0) = t_0$, a final time $t_n$ with $n$ time--steps, an initial step--size $h > 0$, and a tolerance $T$. For implementation with our system, let us define the state of the system by $y_i(t_i) = [\Vec{x}_{1i}, \Vec{x}_{2i}, \Vec{x}_{3i}, \Vec{p}_{1i}, \Vec{p}_{2i}, \Vec{p}_{3i}]^{T}$ such that we define the function $\frac{dy_i}{dt_i} = f(t_i, y_i)$ as our equations of motion (i.e. eqs. \ref{eqns_motion2} and \ref{eqns_motion3}), where $i = 0,1,2,\dots, n$.
+
+The definition of the fourth--order approximation $w_{i+1}$ is given by
+\begin{align} \label{rk4}
+    w_{i+1} = w_i + h \left( \frac{25}{216} s_1 + \frac{1408}{2565} s_2 + \frac{2197}{4104} s_4 - \frac{1}{5} s_5 \right)
+\end{align}
+and the fifth--order approximation $z_{i+1}$ is defined as
+\begin{align} \label{rk5}
+    z_{i+1} = z_i + h \left( \frac{16}{135} s_1 + \frac{6656}{12825} s_3 + \frac{28561}{56430} s_4 - \frac{9}{50} s_5 + \frac{2}{55} s_6 \right)
+\end{align}
+such that
+\begin{align}
+    s_1 &= f(t_i, w_i) \\
+    s_2 &= f\left(t_i + \frac{1}{4}h, w_i + \frac{1}{4}h s_1 \right) \\
+    s_3 &= f\left(t_i + \frac{3}{8}h, w_i + \frac{3}{32}h s_1 + \frac{9}{32}h s_2 \right) \\
+    s_4 &= f\left(t_i + \frac{12}{13}h, w_i + \frac{1932}{2197}h s_1 - \frac{7200}{2197}h s_2 + \frac{7296}{2197} h s_3 \right) \\
+    s_5 &= f\left(t_i + h, w_i + \frac{439}{216}h s_1 - 8h s_2 + \frac{3680}{513} h s_3 - \frac{845}{4104} h s_4 \right) \\
+    s_6 &= f\left(t_i + \frac{1}{2}h, w_i - \frac{8}{27}h s_1 + 2h s_2 - \frac{3544}{2565} h s_3 + \frac{1859}{4104} h s_4 - \frac{11}{40} h s_5 \right)
+\end{align}
+where the coefficients in this equation are defined by the Butcher tableau.
+
+Using equations \ref{rk4} and \ref{rk5}, the error estimate is then calculated by
+\begin{align}
+    e_{i+1} = |z_{i+1} - w_{i+1}|.
+\end{align}
+This error estimate is then used in a relative error test,
+\begin{align} \label{error_test}
+    \frac{e_{i+1}}{|w_{i+1}|} < T
+\end{align}
+comparing the relative error to the set tolerance ($T$) to determine whether the error produced by the current step--size requires adjustment. Whether the relative error test fails or succeeds, the new step--size $h_{\text{new}}$ becomes
+\begin{align}
+    h_{\text{new}} = 0.9 \cdot h \cdot \biggr(\frac{T |w_{i+1}|}{e_{i+1}}\biggr)^{1/5}.
+\end{align}
+If the relative error test in eq. \ref{error_test} is successful, the proceeding state $y_{i+1}$ becomes $y_{i+1} = y_{i} + z_{i+1}$ and the numerical integration process continues with step--size $h_{\text{new}}$ for the next step. If the relative error test fails, the current step is repeated, calculating the fourth and fifth--order approximations with $h$ replaced by $h_{\text{new}}$ until the relative error test is successful.
+
+The Runge--Kutta--Fehlberg Method (RKF45) is one of the best--known adaptive step--size, one--step method used to accurately approximate the numerical solution of ordinary differential equations. In reference to this study, this numerical integration method approximates the state solution of the equations of motion for the three--body system over time.
+
+
+
+
+\newpage
+\section{Numerical Validation} \label{num_valid}
+In this section, we validate our implementation of the relativistic post--Newtonian terms given a three--body, supermassive black hole system. To do so, we replicate two numerical validation methods from Bonetti, et al. \cite{bonetti_post-newtonian_2016}. 
+
+The first test validates the numerical implementation of the 2.5PN dissipative radiation term in our simulation. We use our three--body equations of motion to simulate a binary system by considering the third mass to be negligible. In this numerical test, we model the binary system's semi--major axis $(a)$ and eccentricity $(e)$, as these Keplerian orbital elements are related to the system's loss of energy and angular momentum due to the inclusion of the 2.5PN term. The semi--major axis and eccentricity are given by the equations
+\begin{align}
+    a &= \left( \frac{2}{R} - \frac{V^2}{G(m_1 + m_2)} \right)^{-1} \\ \nonumber \\
+    e &= \sqrt{1- \frac{h^2}{G(m_1 + m_2)a}}.
+\end{align}
+such that
+\begin{align}
+    R &= \sqrt{X^2 + Y^2 + Z^2} \\
+    V^2 &= \dot{X}^2 + \dot{Y}^2 + \dot{Z}^2  \\ \label{h_eq}
+    \Vec{h} &= (Y \dot{Z} - Z \dot{Y}, Z \dot{X} - X \dot{Z}, X \dot{Y} - Y \dot{X} )\\ \label{h_sq}
+    h^2 &= \Vec{h} \cdot \Vec{h}
+\end{align}
+where $(X, Y, Z)$ represents the distance between the two bodies with respective cartesian coordinates and $\Vec{h} = (h_x, h_y, h_z)$ \cite{murray_solar_1999}.
+
+We then compare these results to Peters and Mathews \cite{peters_gravitational_1963} first--order coupled orbit--averaged equations for the time derivative of the eccentricity and semi-major axis
+\begin{align}
+    \dot{a} &= - \frac{64 G^3}{5 c^5} \frac{m_1 m_2 (m_1 + m_2)}{a^3(1-e^2)^{7/2}} \left( 1 + \frac{73}{24} e^2 + \frac{37}{96}e^4 \right) \\
+    \dot{e} &= - \frac{304 G^3}{15 c^5} \frac{m_1 m_2 (m_1 + m_2)}{a^4(1-e^2)^{5/2}} \left( e + \frac{121}{304} e^3 \right).
+\end{align}
+These equations only include the 2.5PN correction to the Newtonian equations of motion to numerically integrate the orbital evolution of a two--body system. Therefore, for this comparison to the Peters and Mathews orbit--averaged equations, we exclude the 1PN term from the equations of motion to validate our 2.5 post--Newtonian implementation. 
+
+To simulate a comparable binary system, we set the system's masses to be $2 m_2 = m_1 = 1 M_\odot$, the initial semi-major axis $a_0 = 160 G (m_1 + m_2)/c^2$ (i.e. $160$ gravitational radii), and the initial eccentricity $e_0 = 0.1$. Figure \ref{Bfig5} displays the results of the orbital evolution comparison, demonstrating exact agreement between our simulated equations and the Peters and Mathews numerically integrated equations of semi-major axis and eccentricity. This confirms that our implementation of the 2.5PN dissipative radiation reaction term accurately loses energy and angular momentum, such that the inspiral evolution ultimately leads to a merger of the black hole system.
+\newpage
+\begin{figure}[th!] 
+    \centering
+    \begin{tabular}{c}
+\includegraphics[scale=0.695]{sections/figures/PM_sma2.png}\\
+%\\[3ex]% add a little extra space
+\includegraphics[scale=0.655]{sections/figures/PM_eccen.png}\\
+%\\[3ex]
+\end{tabular}
+    \caption{The orbital evolution of the semi-major axis and eccentricity of a binary system with masses $2 m_2 = m_1 = 1 M_\odot$, initial eccentricity $e = 0.1$, and time of merger $t_f$, considering only the Newtonian and 2.5PN terms in the equations of motion. The blue dotted--curves present our numerically simulated evolution of the system's semi-major axis and eccentricity. The orange curves present the Peters \& Mathews \cite{peters_gravitational_1963} orbit--averaged integration of the semi-major axis and eccentricity. Note: this numerical test was confirmed for various initial eccentricities.}
+    \label{Bfig5}
+\end{figure}
+
+For the second validation test, we replicate two figures from Bonetti, et al. shown in Figures \ref{bonetti6_app} and \ref{bonetti7_app} of Appendix \ref{bonn_appendix}. We use this validation test to confirm the expected qualitative results of a three--body system with post--Newtonian correction. We construct a hierarchical three--body system with masses $[m_1, m_2, m_3] = [10^9, 3 \cdot 10^8, 5 \cdot 10^8] M_\odot$. The inner binary of this system is comprised of body 1 and body 2 with semi--major axis $a_{\text{in}}$ and eccentricity $e_{\text{in}}$. The outer binary of this system is defined by body 3 and the center of mass for the inner binary with semi--major axis $a_{\text{out}}$ and eccentricity $e_{\text{out}}$.
+
+We then model the relative separation, circularity, and inclination of the inner binary in the hierarchical three--body system defined above. The circularity of the inner binary is defined as $1 - \text{eccentricity}$ ($1 - e$) and orbital inclination of the inner binary is calculated using eqs. \ref{h_eq} and \ref{h_sq} to get \cite{murray_solar_1999}
+\begin{align}
+    I &= \arccos{\frac{h_z}{h}}.
+\end{align}
+
+Figures \ref{bonetti6_app} and \ref{bonetti7_app} from Bonetti, et al. plot the separation, circularity, and inclination of the inner binary of the hierarchical three--body system defined above such that, initially, $a_{\text{in}} = 0.44 \text{ pc}, a_{\text{out}} = 4.43 \text{ pc},$ and $e_{\text{out}} = 0.5$. The respective initial eccentricities of the inner binary for Figures \ref{bonetti6_app} and \ref{bonetti7_app} are defined as $e_{\text{in}} = 0.8$ and $e_{\text{in}} = 0$. Figures \ref{Bfig6} and \ref{Bfig7} present our replicated results of the inner binary of each hierarchical three--body system. Let us note that the red curve plotted in each separation plot represents the semi-major axis of the inner binary ($a_{\text{in}}$).
+
+\begin{figure}[th!] 
+    \centering
+    \begin{tabular}{c}
+\includegraphics[scale=0.51]{sections/figures/sep6.png}\\
+%\\[3ex]% add a little extra space
+\includegraphics[scale=0.51]{sections/figures/circ6.png}\\
+%\\[3ex]
+\includegraphics[scale=0.51]{sections/figures/incl6.png}\\
+\end{tabular}
+    \caption{
+    The relative separation, circularity, and inclination for the inner binary (constructed of bodies 1 and 2) of a hierarchical three--body black hole system with masses $[m_1, m_2, m_3] = [10^9, 3 \cdot 10^8, 5 \cdot 10^8] M_\odot$. The initial semi-major axis and eccentricity of the inner and outer binary are set as $a_{\text{in}} = 0.44 \text{ pc}, e_{\text{in}} = 0.8, a_{\text{out}} = 4.43 \text{ pc}, e_{\text{out}} = 0.5$, such that the outer binary is constructed of the inner binary center of mass $(m_1 + m_2)$ and body 3. The initial relative inclination of the two orbits is $i = 80 ^{\circ}$. The red curve in the inner binary separation plot represents the evolution of the inner binary's semi-major axis $a_{\text{in}}$.}
+    \label{Bfig6}
+\end{figure}
+
+\begin{figure}[th!] 
+    \centering
+    \begin{tabular}{c}
+\includegraphics[scale=0.53]{sections/figures/sep7.png}\\
+%\\[3ex]% add a little extra space
+\includegraphics[scale=0.53]{sections/figures/circ7.png}\\
+%\\[3ex]
+\includegraphics[scale=0.53]{sections/figures/inc7.png}\\
+\end{tabular}
+    \caption{ The relative separation, circularity, and inclination for the inner binary of a hierarchical three--body black hole system with masses $[m_1, m_2, m_3] = [10^9, 3 \cdot 10^8, 5 \cdot 10^8] M_\odot$. The initial semi-major axis and eccentricity of the inner and outer binary are set as $a_{\text{in}} = 0.44 \text{ pc}, e_{\text{in}} = 0, a_{\text{out}} = 4.43 \text{ pc}, e_{\text{out}} = 0.5$ and the initial relative inclination of the two orbits is $i = 80 ^{\circ}$. The red curve in the inner binary separation plot represents the evolution of the inner binary's semi-major axis $a_{\text{in}}$. Note the different time scale with respect to Figure \ref{Bfig6}: even after $2 \cdot 10^8 \text{ yrs}$, the inner binary has experienced very little evolution.}
+    \label{Bfig7}
+\end{figure}
+
+\newpage
+
+Figures \ref{Bfig6} and \ref{Bfig7} display differing time scales as the inner binary in Figure \ref{Bfig6} rapidly merges in approximately $t \sim 4 \cdot 10^7 \text{ years}$, while the inner binary in Figure \ref{Bfig7} displays very little evolution even after approximately $t \sim 2 \cdot 10^8 \text{ years}$. This occurs due to the variability in the respective inner binary's initial eccentricities. With a high initial eccentricity of $e_{\text{in}} = 0.8$ in Figure \ref{Bfig6}, we identify a rapid merger of the inner binary, while a zero initial eccentricity in Figure \ref{Bfig7} displays very little evolution on a much longer time scale.
+
+Figures \ref{Bfig6} and \ref{Bfig7} are qualitatively identical to Figures \ref{bonetti6_app} and \ref{bonetti7_app} from Bonetti, et al. In the respective plots shown in Figures \ref{bonetti6_app} and \ref{bonetti7_app} from Bonetti, et al, they present two variations of numerical precision for each system, finding that the results of the differing numerical precision lead to consistent qualitative behavior, but varying quantitative behavior. From these findings, they determine that the three--body problem is quantitatively dependent upon numerical precision due to its intrinsic chaotic nature. This implies that the quantitative differences found in our resulting Figures \ref{Bfig6} and \ref{Bfig7} are due to numerical precision. Let us note that Bonetti, et al. includes the 2PN corrective term to simulate these system, while we do not, which may also act as a factor in our differing quantitative results. Despite these numerical difference, our Figures \ref{Bfig6} and \ref{Bfig7} demonstrate identical qualitative behavior compared to Figures \ref{bonetti6_app} and \ref{bonetti7_app} from Bonetti, et al., confirming that our implementation of the post--Newtonian corrections to the equations of motion accurately simulate the expected results.
+
+Provided the results of the two numerical tests presented in this section, we have validated our numerical implementation of the first and 2.5 post--Newtonian corrective terms in the equations of motion of a three--body black hole system. This confirms that we accurately simulate the expected results of the various systems we present in this paper.
+
+\section{Quadrupole Formula}
+In order to accurately capture a system's inspiral evolution within a gravitational wave signal, it is necessary to evaluate the multipole \textit{plus} and \textit{cross} terms of the quadrupole formula \cite{bonetti_about_2017}, as the LISA mission will detect both polarizations of gravitational wave signals \cite{amaro-seoane_laser_2017}. To simulate the gravitational waveform produced by each system, we use the numerically--integrated position of each body ($\Vec{x}_{\alpha}$) to calculate the quadrupole expansion of the gravitational wave field, far from the black hole system. %multipole expansion of the quadrupole formula.
+
+The quadrupole formula describes the system's leading order gravitational wave emission based on the mass quadrupole moment over time. The quadrupole moment $\textbf{Q}$ at each time is defined as the sum of $Q_{i,j}$ such that \cite{will_gravity_2016}, \cite{bonetti_about_2017}, \cite{schutz_first_nodate}, \cite{thorn_modern_2017}, \cite{landau_classical_nodate}
+\begin{align}
+    Q_{ij} = \sum_\alpha m_\alpha \left(3 x_{\alpha, i} x_{\alpha, j} - |\Vec{x}_{\alpha}|^2 \delta_{i j} \right) 
+\end{align}
+over each $\alpha$--body such that $i$ and $j$ sum over the coordinates (x,y,z) where $\delta_{i,j}$ represents the Kronecker delta function. Taking the second time derivative of the quadrupole moment $Q_{i,j}$, the resulting gravitational wave quadrupole formula is defined as the sum \cite{will_gravity_2016}, \cite{schutz_first_nodate}, \cite{thorn_modern_2017}, \cite{landau_classical_nodate}
+\begin{align}
+    h_{i,j}(t,d) = \frac{2 G}{c^4 d} \ddot{\textbf{Q}} (t - d/c)
+\end{align}
+which is a function of time $t$ and the observational distance $d$. In this work, we do not specify a distance to the source, but for typical LISA EMRI systems, the distance $d$ will be of the order of $100-1000 \text{ Mpc}$.
+
+The multipole expansion, \textit{plus} and \textit{cross} terms of the quadrupole formula at each time are given by \cite{bonetti_about_2017}
+\begin{align} \label{amp_+}
+    h_{\textbf{+}} &= - h_{1,1} \\ \label{amp_x}
+    h_{\textbf{x}} &= h_{1,0}
+\end{align}
+which model each system's expected gravitational waveform.
+
+Taking the Fast Fourier Transform (FFT) of $h_{\textbf{+}}(t)$ and $h_{\textbf{x}}(t)$, we determine the power spectrum of each multipole waveform. These individual signals then allow us to calculate the total amplitude of the gravitational waveform over time defined as $\Tilde{h}_{\text{tot}}(f)$ from the FFT formula such that
+\begin{align} \label{amp_tot}
+    \Tilde{h}_{\text{tot}} &= \sqrt{\Tilde{h}_{\textbf{+}}^2 + \Tilde{h}_{\textbf{x}}^2}.
+\end{align}
+In Section \ref{results} we use eqs. \ref{amp_+}, \ref{amp_x}, and \ref{amp_tot} to present the amplitude of short--term gravitational wave emissions and simulate the expected signal from LISA using the long--term inspiral waveform.
+
+
+%-- due to the loss of energy through gravitational radiation --
+
+%nonuniform distribution of mass in a solid body such as the Earth
+
+%gravitational potential at a location is equal to the work (energy transferred) per unit mass that would be needed to move an object to that location from a fixed reference location
+
+%In general relativity, the quadrupole formula describes the rate at which gravitational waves are emitted from a system of masses based on the change of the (mass) quadrupole moment. 

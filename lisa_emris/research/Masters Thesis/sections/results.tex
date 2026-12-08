@@ -1,0 +1,204 @@
+\newpage
+
+In the following section of this paper, we present various Resonant Trojan EMRI systems to identify their unique orbital features and determine whether the LISA mission will find a detectable difference between the gravitational wave signals produced by this system compared to a Single EMRI system. To do so we use the numerically integrated post--Newtonian equations of motion from Section \ref{eq_mot} to plot various position dynamics and use the quadrupole formula to model gravitational waveforms and their respective amplitude.
+
+In order to visualize the orbital dynamics of each system, we consider a co-rotational frame of reference around the system's center of mass such that the supermassive black hole initially resides in this location. For the following analyses, we define $a_0$ to be the initial separation of each body to be used as a factor to set each initial position $\Vec{x}_{\alpha}(0)$. The value $a_0$ is considered in terms of the gravitational radius $r_g$ of the system such that
+\begin{align}
+    r_g = \frac{G(m_1 + m_2 + m_3)}{c^2}.
+\end{align}
+Using this initial separation $a_0$, the initial orbital period $P_0$ of each system is defined as
+\begin{align} \label{orbitalperiod}
+    P_0 = \sqrt{\frac{4a_0^3\pi^2}{G(m_1 + m_2 + m_3)}}.
+\end{align}
+The initial velocity factor $v_0$ is then given by
+\begin{align} \label{v0eqn}
+    v_0 = (2\pi a_0)/P_0
+\end{align}
+to set the initial velocity $\dot{\Vec{x}}_{\alpha}(0)$ of each body. These initial velocities are used to set the initial linear momenta $\Vec{p}_{\alpha}(0) = m_\alpha \cdot \dot{\Vec{x}}_{\alpha}(0)$ to calculate eqs. \ref{eqns_motion2} and \ref{eqns_motion3}, i.e. the equations of motion.
+
+%for the purpose of calculating
+Let the initial position of each body be defined as
+\begin{align} \label{initpos}
+    \Vec{x}_{1}(0) &= \begin{pmatrix} -(m_2\Vec{x}_{2,0} + m_3 \Vec{x}_{3,0})/ m_1, & 0, & 0 \end{pmatrix} \\
+    \Vec{x}_{2}(0) &= \begin{pmatrix} a_{2,0} \cos(\lambda_2), & a_{2,0} \sin(\lambda_2), & 0 \end{pmatrix} \\
+    \Vec{x}_{3}(0) &= \begin{pmatrix} a_{3,0} \cos(\lambda_3), & a_{3,0} \sin(\lambda_3), & 0 \end{pmatrix}
+\end{align}
+where $a_{2,0}$ and $a_{3,0}$ represent variations to the initial separation $a_0$ and $\lambda_2, \lambda_3$ represent the initial angle of each body. The initial velocity of each body is then given by
+\begin{align} \label{initvel}
+    \dot{\Vec{x}}_{1}(0) &= \begin{pmatrix} 0, & -(m_2\dot{\Vec{x}}_{2,0} + m_3\dot{\Vec{x}}_{3,0})/m_1, & 0 \end{pmatrix} \\
+    \dot{\Vec{x}}_{2}(0) &= \begin{pmatrix} -v_0\sin(\lambda_2), & v_0\cos(\lambda_2), & 0 \end{pmatrix} \\
+    \dot{\Vec{x}}_{3}(0) &= \begin{pmatrix} -v_0\sin(\lambda_3), & v_0\cos(\lambda_3), & 0 \end{pmatrix}.
+\end{align} \label{initmomen}
+For each system, we redefine $a_{2,0}, a_{3,0},$ and $\lambda_2, \lambda_3$ to simulate differing orbital dynamics of the Resonant Trojan system. Let us note that the changes made to these variables are very minor, as the three--body problem is inherently chaotic in nature and Lagrange's equilibrium configuration produces stable orbital dynamics based on the system's sensitive dependence upon initial condition.
+
+In this section, we first consider a perfectly equilateral configuration of the three bodies in the Resonant Trojan system. Modeling the short--term gravitational waveform of this system, we identify no unique features compared to a Single EMRI system. We then vary the system's initial conditions to model the two stable orbital dynamic families based on the libration of the two stellar--mass black holes. The short--term gravitational waveforms of each variation exhibit identifiable unique features compared to a Single EMRI system. Lastly, we present a comparison test of the expected gravitational wave signal produced by the inspiral of a circular Single EMRI and equilateral Resonant Trojan EMRI. Based on this test, we determine that the LISA mission will \textit{not} be able to identify a unique signal produced by a perfectly circular Resonant Trojan system in the quadrupole limit \cite{asada_gravitational_2009}. We will discuss this research's future comparison tests to determine whether LISA will be able to detect unique signals from a Resonant Trojan EMRI given various orbital dynamics of the system.
+
+\section{Fundamental Resonant Trojan EMRI} \label{fund}
+The Fundamental Resonant Trojan EMRI represents a perfectly equilateral configuration of the three--body system such that the initial positions of the two stellar--mass BHs are the exact analogous locations of Jupiter and the L4 point, with initial conditions $a_{2,0} = a_0, a_{3,0} = a_0, \lambda_2 = 0, \lambda_3 = \pi/3$ where we let $a_0 = 50 \cdot r_g$. We choose to model a $1:1$ mass-ratio of $m_2:m_3$ such that $(m_1, m_2, m_3) = ([10^5, 10, 10] M_\odot)$. To examine the orbital behavior of this system, we plot only the short--term results of this simulation.
+
+The resulting co--rotational dynamics of this system are shown in Figure \ref{ovalN}. Based on the perfectly equilateral initial configuration, the two stellar--mass BHs show extremely minimal libration from the analogous stable Jupiter and L4 fixed points. As these stellar--mass bodies co--rotate counter--clockwise around the SMBH, their lack of libration produces a purely sinusoidal gravitational waveform shown in Figure \ref{ovalN_gw}. 
+\begin{figure}[th!] 
+    \centering
+    \includegraphics[width=0.455\columnwidth]{sections/figures/ovalN.png} \caption{The co--rotational dynamics of the Fundamental Resonant Trojan EMRI system in the $x-y$ projection plane. The given initial conditions are $a_{2,0} = a_0, a_{3,0} = a_0, \lambda_2 = 0, \lambda_3 = \pi/3$ where $a_0 = 50 \cdot r_g$, with masses $m_1 = 10^5 M_\odot$ (SMBH) and $m_2 = m_3 = 10 M_\odot$ (1:1 mass ratio M2:M3).}
+    \label{ovalN}
+\end{figure}
+\begin{figure}[th!] 
+    \centering
+    \includegraphics[width=0.555\columnwidth]{sections/figures/gw1.png} \caption{The gravitational waveform of the system plotted in Figure \ref{ovalN}. This system produces a pure sinusoidal waveform, demonstrating an exact match to the gravitational waveform produced by a Single EMRI system. %Fundamental Resonant Trojan EMRI system given $a_{2,0} = a_0, a_{3,0} = a_0, \lambda_2 = 0, \lambda_3 = \pi/3$ where $a_0 = 50 \cdot r_g$, with masses $m_1 = 10^5 M_\odot$ (SMBH) and $m_2 = m_3 = 10 M_\odot$ (1:1 mass ratio M2:M3).
+    }
+    \label{ovalN_gw}
+\end{figure}
+
+\newpage
+It is known that at the leading quadrupole order, a non-eccentric Single EMRI system produces a purely sinusoidal gravitational waveform \cite{asada_gravitational_2009}, which would exactly match the results shown in Figure \ref{ovalN_gw}. This implies that the lack of libration from the two stellar--mass BHs, causes the gravitational waveform of the Fundamental Resonant Trojan EMRI system to be indistinguishable from a Single EMRI system. To analyze this result further, we plot the power spectrum of this gravitational waveform in Figure \ref{ovalN_fq}. 
+
+\begin{figure}[th!] 
+    \centering
+    \includegraphics[width=0.65\columnwidth]{sections/figures/oval_N_freq.png} \caption{The gravitational wave amplitude of the system plotted in Figure \ref{ovalN}. The single peak shown in this figure occurs at twice the orbital frequency of the system which represents the motion of the two stellar--mass black holes co--rotating around the central, supermassive black hole.}
+    \label{ovalN_fq}
+\end{figure}
+
+The single peak shown in Figure \ref{ovalN_fq} occurs at twice the orbital frequency of the system which represents the motion of the two stellar-mass BHs co--rotating around the central, SMBH. While the motion of a body around the SMBH is detected, there is no indication of three bodies within this system as the relative motion of the two stellar--mass BHs is negligible. This confirms our result from Figure \ref{ovalN_gw}, that the short--term gravitational waveform of the Fundamental Resonant Trojan EMRI system is indistinguishable from a Single EMRI system as the system presents no unique features. Let us note that the height of single peak shown in Figure \ref{ovalN_fq} informs us of the mass and separation of the detected bodies, and the width displays the libration frequency detected.
+
+Based on the results of the Fundamental Resonant Trojan EMRI system shown in Figures \ref{ovalN}, \ref{ovalN_gw}, and \ref{ovalN_fq}, we conclude that the gravitational waveform produced by this system is identical to the Single EMRI system waveform. This implies the expectation that the system's gravitational wave signal detected from LISA, will be indistinguishable from a Single EMRI system. We present the long--term inspiral evolution of these systems in Subsection \ref{gwTest} to simulate LISA's expected signal detection. In the following two Subsections \ref{tad} and \ref{hs}, we use the results produced by this system from Figures \ref{ovalN}, \ref{ovalN_gw}, and \ref{ovalN_fq} to represent the resulting orbital dynamics and gravitational waveform of a Single EMRI system, as we have identified no unique features between a Fundamental Resonant Trojan EMRI and Single EMRI system. 
+
+\section{Tadpole Orbital Family} \label{tad}
+By slightly varying the initial conditions $a_{2,0}, a_{3,0},$ and $\lambda_2, \lambda_3$, the Resonant Trojan system consists of two stable orbital dynamic families based on the libration of the two stellar--mass BHs. The first of these families is known as the Tadpole, or Oval orbital dynamics. The initial conditions presented for the Tadpole family minimally differ from the exact analogous locations of Jupiter and the L4 point such that $a_{2,0} = a_0, a_{3,0} = a_0, \lambda_2 = 0.1, \lambda_3 = \pi/3 - 0.1$ where we let $a_0 = 50 \cdot r_g$. The system's sensitive dependence to initial conditions is considered to produce this stable orbital dynamic.
+
+We choose to model a $1:1$ mass-ratio of $m_2:m_3$ such that $(m_1, m_2, m_3) = ([10^5, 10, 10] M_\odot)$. To examine the orbital behavior of this system, we plot only the short--term results of this simulation. The resulting effects of these initial conditions on the co--rotational dynamics of this system can be viewed in Figure \ref{oval_pos}. With this slight change to the initial conditions compared to that of Figure \ref{ovalN}, we identify a libration of the two stellar-mass BHs from their initial positions, offset from that of the analogous Jupiter and the L4 points in Figure \ref{oval_pos}. This comparison of Figures \ref{ovalN} and \ref{oval_pos} demonstrates the sensitivity of the initial conditions when modeling the position dynamics of Resonant Trojan EMRI systems, but also shows the stability of the triangle configuration. The stellar--mass BHs in this system deviate from their initial positions such that they follow a ``tadpole'' or ovular orbital shape, such as defined by this dynamical family name.
+
+\begin{figure}[th!] 
+    \centering
+    \includegraphics[width=0.485\columnwidth]{sections/figures/oval_pos.png} \caption{The co--rotational tadpole dynamics of the Resonant Trojan EMRI system in the $x-y$ projection plane. The given initial conditions are $a_{2,0} = a_0, a_{3,0} = a_0, \lambda_2 = 0.1, \lambda_3 = \pi/3 - 0.1$ where $a_0 = 50 \cdot r_g$, with masses $m_1 = 10^5 M_\odot$ (SMBH) and $m_2 = m_3 = 10 M_\odot$ (1:1 mass ratio M2:M3). The orbital dynamics of this system exhibit differing libration of the two stellar--mass black holes compared to the Single EMRI system.}
+    \label{oval_pos}
+\end{figure}
+
+The gravitational waveform produced by the Tadpole Resonant Trojan EMRI shown in Figure \ref{oval_gw}, displays identifiable, unique features compared to the purely sinusoidal waveform of the Fundamental Resonant Trojan EMRI, shown in Figure \ref{ovalN_gw}. This result demonstrates that the tadpole libration of the two stellar--mass BHs affects the waveform of the Resonant Trojan EMRI. Therefore, in the short--term waveform results, the Tadpole Trojan EMRI system is distinguishable from a Single EMRI system.
+
+\begin{figure}[th!] 
+    \centering
+    \includegraphics[width=0.65\columnwidth]{sections/figures/gw2.png} \caption{The gravitational waveform produced by the Tadpole Resonant Trojan EMRI system in Figure \ref{oval_pos}. This waveform exhibits unique features compared to that of a Single EMRI system.} %in the $x-y$ projection plane. The given initial conditions are $a_{2,0} = a_0, a_{3,0} = a_0, \lambda_2 = 0.1, \lambda_3 = \pi/3 - 0.1$ where $a_0 = 50 \cdot r_g$, with masses $m_1 = 10^5 M_\odot$ (SMBH) and $m_2 = m_3 = 10 M_\odot$ (1:1 mass ratio BH1:BH2).
+    \label{oval_gw}
+\end{figure}
+
+To analyze this result further, we plot the power spectrum of the Tadpole gravitational waveform in Figure \ref{oval_fq}. The three main peaks presented in Figure \ref{oval_fq}, from left to right, occur at one, two, and three times the orbital frequency of the system. The inner, largest peak at twice the orbital frequency represents the motion of the two stellar-mass BHs co--rotating around the central, SMBH. The two outer peaks at one and three times the system's orbital frequency represent the eccentricity of the two stellar--mass BHs. The height of each peak shown in Figure \ref{oval_fq} informs us of the detected bodies, and the width displays the librational frequency detected, such that these two bodies meet at their closest and furthest relative approach at these detected frequencies. It is identified that the width of each peak in Figure \ref{oval_fq} is greater than the width of the single peak in Figure \ref{ovalN_fq}.
+
+\begin{figure}[th!] 
+    \centering
+    \includegraphics[width=0.66\columnwidth]{sections/figures/oval_freq.png} \caption{The gravitational wave amplitude produced by the Tadpole Resonant Trojan EMRI system in Figure \ref{oval_pos}. The three main peaks presented left to right, occur at one, two, and three times the orbital frequency of the system. The inner, largest peak at twice the orbital frequency represents the relative motion of the two stellar-mass black holes co--rotating around the central, supermassive black hole. The two outer peaks at one and three times the orbital frequency represent the eccentricity of the two stellar--mass black holes.}
+    \label{oval_fq}
+\end{figure}
+
+This analysis of the gravitational wave signal in Figure \ref{oval_fq} indicates that both the motion around the SMBH and the libration of the two stellar--mass BHs are detected in the gravitational waveforms produced by the Tadpole Resonant Trojan EMRI system. This implies that it is possible to determine whether the source system consists of two or three bodies based on the resulting gravitational waveform. Therefore, in the short--term waveform results, the Tadpole Trojan EMRI system is distinguishable from a non-eccentric Single EMRI system. We will note that the eccentric signal will also appear in an eccentric Single EMRI system which will be further explored in future work.
+
+In the next subsection \ref{hs}, we model the second stable orbital dynamic family known as the Horseshoe orbits. We also identify the effects of changing another initial condition, the mass--ratio of $m_2:m_3$, which was not adjusted in our tadpole dynamic analysis.
+
+\section{Horseshoe Orbital Family} \label{hs}
+The Horseshoe orbital dynamic family represents the second stable orbital dynamic system produced by the Lagrange solution. The Horseshoe Resonant Trojan EMRI system minimally differs from the Fundamental and Tadpole Trojan EMRI system such that its initial conditions are given by $a_{2,0} = 1.01 \cdot a_0, a_{3,0} = 0.99 \cdot a_0, \lambda_2 = 0.01, \lambda_3 = \pi/3 - 0.01$ where we let $a_0 = 50 \cdot r_g$.
+
+In this horseshoe dynamic analysis, we choose to model three mass--ratios of $m_2:m_3$ to display the orbital adjustments made by changing the mass of each body. We first choose to model a $1:1$ mass-ratio of $m_2:m_3$ such that $(m_1, m_2, m_3) = ([10^5, 10, 10] M_\odot)$. The resulting effects of these initial conditions on the co--rotational dynamics of this system can be viewed in Figure \ref{hs11}. 
+
+\newpage
+\begin{figure}[th!] 
+    \centering
+    \includegraphics[width=0.63\columnwidth]{sections/figures/hs11.png} \caption{The co--rotational horseshoe dynamics of the Resonant Trojan EMRI system in the $x-y$ projection plane. The given initial conditions are $a_{2,0} = 1.01 \cdot a_0, a_{3,0} = 0.99 \cdot a_0, \lambda_2 = 0.01, \lambda_3 = \pi/3 - 0.01$ where $a_0 = 50 \cdot r_g$, with masses $m_1 = 10^5 M_\odot$ (SMBH) and $m_2 = m_3 = 10 M_\odot$ (1:1 mass ratio M2:M3). The orbital dynamics of this system exhibit differing libration of the two stellar--mass black holes compared to the Single EMRI and Tadpole Resonant Trojan EMRI systems.}
+    \label{hs11}
+\end{figure}
+
+With this slight change to the system's initial conditions compared to that of Figures \ref{ovalN} and \ref{oval_pos}, we identify a major change in the libration of the two stellar-mass BHs from both the Fundamental and Tadpole Resonant Trojan EMRIs. This demonstrates the sensitivity of the initial conditions when modeling the position dynamics of Resonant Trojan EMRI systems. Figure \ref{hs11} demonstrates the orbital behavior of this system such that the two stellar--mass BHs deviate from their offset analogous Jupiter and the L4 points initial positions such that they follow a ``horseshoe'' orbital shape. While co--rotating around the central SMBH, the two stellar--mass BHs beginning at their initial positions, horseshoe down to the bottom left hand corner of the plot where they meet at their first closest approach. The stellar--mass BHs then horseshoe back around to the upper right hand corner of the plot where they meet at their second closest approach.
+
+By varying the masses of the two stellar--mass BHs in such a system, we also identify the differing orbital dynamics produced by this change in initial condition. We choose to model the horseshoe dynamics produced by a $2:1$ mass-ratio of $m_2:m_3$ such that $(m_1, m_2, m_3) = ([10^5, 10, 5] M_\odot)$ and a $3:1$ mass-ratio of $m_2:m_3$ such that $(m_1, m_2, m_3) = ([10^5, 10, 10/3] M_\odot)$. The resulting $x-y$ projection plane of these varying mass--ratio systems are shown in Figure \ref{hs321} such that the top panel displays the $2:1$ mass--ratio and the bottom panel presents the $3:1$ mass--ratio of the Horseshoe Resonant Trojan EMRI system.
+
+Based on the varying mass--ratio of each system, there is an identifiable difference between Figure \ref{hs11} and both panels of Figure \ref{hs321}. Due to the $1:1$ mass--ratio in Figure \ref{hs11}, the gravitational effect of each stellar-mass BH are equivalent, causing the width and length of each stellar-mass BH's horseshoe orbital dynamics to be equivalent. The $2:1$ mass--ratio shown in the top panel of Figure \ref{hs321} visualizes the gravitational effect of stellar--mass BH $m_2$ being twice that of stellar--mass BH $m_3$. The gravitational effect of each stellar--mass BH adjusts the resulting horseshoe dynamics such that the width and length of orbital path taken by BH $m_3$ is twice that of BH $m_2$. The $3:1$ mass--ratio shown in the bottom panel of Figure \ref{hs321} then visualizes the gravitational effect of stellar--mass BH $m_2$ being three times that of stellar--mas BH $m_3$. This gravitational effect adjusts the horseshoe dynamics of each stellar--mass BH such that the width and length of orbital path taken by BH $m_3$ is three times that of BH $m_2$. An identical effect is seen in the orbits of Saturn's moons Epimetheus and Janus which roughly have a $3:1$ mass-ratio.
+
+\begin{figure}[th!] 
+    \centering
+    \begin{tabular}{c}
+\includegraphics[scale=0.94]{sections/figures/hs21.png} \\
+%\\[3ex]% add a little extra space
+\includegraphics[scale=0.94]{sections/figures/hs31.png}
+\end{tabular}
+    \caption{The co--rotational horseshoe dynamics of the Resonant Trojan EMRI system in the $x-y$ projection plane. The given initial conditions of each panel are the same as Figure \ref{hs11}. The top panel consists of a 2:1 mass ratio of M2:M3 with masses $m_1 = 10^5 M_\odot$ (SMBH) and $m_2 = 2m_3 = 10 M_\odot$. The bottom panel consists of a 3:1 mass ratio of M2:M3 with masses $m_1 = 10^5 M_\odot$ (SMBH) and $m_2 = 3m_3 = 10 M_\odot$.}
+    \label{hs321}
+\end{figure}
+
+As we have increased the mass-ratio of $m_2: m_3$ throughout Figure \ref{hs11} and each panel of Figure \ref{hs321}, the width and length of the orbital dynamics taken by each stellar--mass BH have been adjusted based on the gravitational effect of $m_2$ and $m_3$. This implies that the stellar--mass BH orbital features are related to the mass--ratio of $m_2:m_3$ such that this trend continues to occur for various adjustments to the mass--ratio. While not visualized in this paper, the same orbital trend will occur if the mass--ratio is adjusted for the Tadpole orbital family. 
+
+This overall analysis of the Resonant Trojan EMRI horseshoe orbital dynamics presents identifiable unique orbital features compared to that of the Fundamental and Tadpole Resonant Trojan EMRI systems. To further analyze the effects of the Horseshoe Resonant Trojan EMRI initial conditions, we model the gravitational waveform of the $2:1$ mass--ratio Horseshoe Resonant Trojan EMRI shown in Figure \ref{hs_gw}.
+
+\begin{figure}[th!] 
+    \centering
+    \includegraphics[width=0.7\columnwidth]{sections/figures/gw3.png} \caption{The gravitational waveform produced by the Horseshoe Resonant Trojan EMRI system from the top panel of Figure \ref{hs321} with a $2:1$ mass-ratio of M2:M3. This waveform exhibits unique features compared to the Tadpole Resonant Trojan and Single EMRI systems.}
+    \label{hs_gw}
+\end{figure}
+
+The gravitational waveform produced by the Horseshoe Resonant Trojan EMRI shown in Figure \ref{hs_gw}, displays identifiable, unique features compared to the purely sinusoidal waveform of the Fundamental Resonant Trojan EMRI, shown in Figure \ref{ovalN_gw}. This result demonstrates that the horseshoe libration of the two stellar--mass BHs affects the waveform of the Resonant Trojan EMRI. Therefore, in the short--term waveform results, the Horseshoe Trojan EMRI system is distinguishable from a Single EMRI system.
+
+This gravitational waveform presented in Figure \ref{hs_gw} also displays identifiable, unique features compared to the gravitational waveform of the Tadpole dynamic Resonant Trojan EMRI, shown in Figure \ref{oval_gw}. This result demonstrates that not only is there distinguishable difference between the librated and Fundamental Resonant Trojan EMRI systems, but there is also an identifiable difference between the gravitational waveform of the two stable libration dynamics of the Resonant Trojan EMRI, i.e. between the Tadpole and Horseshoe orbital dynamic systems. Therefore, based on the short--term gravitational waveform produced by a Resonant Trojan EMRI, we are able to determine the type of orbital path taken by the two stellar--mass BHs in a system.
+
+To analyze this result further, we present the amplitude of the Horseshoe gravitational waveform shown in Figure \ref{hs_fq}. The three main peaks presented in Figure \ref{hs_fq}, from left to right, occur at one, two, and three times the orbital frequency of the system, just as discussed for the Tadpole gravitational waveform shown in Figure \ref{oval_gw}. In Figure \ref{hs_gw}, the inner, largest peak at twice the orbital frequency represents the motion of the two stellar-mass BHs co--rotating around the central, SMBH.
+
+\newpage
+\begin{figure}[th!] 
+    \centering
+    \includegraphics[width=0.7\columnwidth]{sections/figures/h_freq.png} \caption{The gravitational wave amplitude produced by the Horseshoe Resonant Trojan EMRI system from the top panel of Figure \ref{hs321} with a $2:1$ mass-ratio of M2:M3. The three main peaks presented left to right, occur at one, two, and three times the orbital frequency of the system. The inner, largest peak at twice the orbital frequency represents the motion of the two stellar-mass black holes co--rotating around the central, supermassive black hole. The two outer peaks at one and three times the orbital frequency represent the non--circular nature of the orbits. The width of the main peak represents the libration frequency.}
+    \label{hs_fq}
+\end{figure}
+
+The three peaks in Figure \ref{hs_fq} indicate that both the motion around the SMBH and the eccentricity of the two stellar--mass BHs are detected in the gravitational waveforms produced by the Horseshoe Resonant Trojan EMRI system. Just as discussed for the Tadpole gravitational waveform, this implies that the source of this waveform consists of three bodies.
+Therefore, in the short--term waveform results, the Horseshoe Resonant Trojan EMRI system is distinguishable from a non-eccentric Single EMRI system. We will note that the eccentric signal will also appear in an eccentric Single EMRI system which will be further explored in future work.
+
+The height of each peak shown in Figure \ref{hs_fq} informs us of the detected bodies, and the width of the main peak represents the libration frequency. The two outer peaks at one and three times the orbital frequency represent the non--circular nature of the orbits. It is identified that the width of each peak in Figure \ref{hs_fq} differ from the peaks presented in Figure \ref{oval_fq} for the Tadpole Resonant Trojan EMRI system. This confirms our previous result that there is an identifiable difference between the Tadpole and Horseshoe libration dynamics of the Resonant Trojan EMRI system.
+
+This analysis of the Horseshoe Resonant Trojan EMRI presents a variety of orbital features and gravitational waveform results. We have further demonstrated the sensitivity of initial conditions when modeling the position dynamics of Resonant Trojan EMRI by comparing the Horseshoe results to the Fundamental and Tadpole Resonant Trojan EMRI systems. We have also shown that by adjusting the mass--ratio of $m_2:m_3$ in a Resonant Trojan EMRI system, the width and length of orbital path taken by $m_2$ and $m_3$ are related to this mass--ratio. Through this analysis, we have concluded that the Horseshoe orbital dynamics display identifiable unique features compared to that of the Fundamental and Tadpole Resonant Trojan EMRI systems. These orbital dynamics conclude that in short--term waveform results, the Horseshoe Trojan EMRI system is distinguishable from both a non-eccentric Single EMRI and a Tadpole Resonant Trojan EMRI, such that we are able to determine the type of orbital path taken by the two stellar--mass BHs based on the resulting gravitational waveform.
+
+\newpage
+
+\section{Single EMRI Gravitational Wave Test} \label{gwTest}
+In this final subsection of our results, we determine whether the LISA mission will find a detectable difference between the gravitational wave signals produced by the Fundamental Resonant Trojan EMRI system compared to a Single EMRI system considering the long--term evolution. Based on the results of the Fundamental Resonant Trojan EMRI system shown in Figures \ref{ovalN}, \ref{ovalN_gw}, and \ref{ovalN_fq} of Subsection \ref{fund}, we concluded that the short--term gravitational waveform produced by this system is identical to a Single EMRI system waveform. This previous analysis implied the expectation that the Fundamental Resonant Trojan EMRI system's gravitational wave signal detected from LISA, will be indistinguishable from a Single EMRI system given non--eccentric orbits. We present the long--term inspiral evolution of these two systems due to gravitational radiation emission to simulate LISA's expected signal detection.
+
+To model each system, we set their initial conditions to be $a_{2,0} = a_{3,0} = a_0, \lambda_2 = 0, \lambda_3 = \pi/3$ where we let $a_0 = 30 \cdot r_g$ such that their initial separation is closer to the ultimate merger of the given bodies to model the inspiral evolution of these two systems before merger. For the Fundamental Resonant Trojan EMRI we set the system's masses to have a $1:1$ mass-ratio of $m_2:m_3$ such that $(m_1, m_2, m_3) = ([10^5, 10, 10] M_\odot)$. To construct the Single EMRI system, we set $m_1 = 10^5 M_\odot$, $m_2 = \sqrt{3} \cdot 10 M_\odot$, and $m_3$ to have negligible mass to replicate a two--body system. Calculating the gravitational waveform of each system, we present their resulting amplitudes in Figure \ref{sing_troj_amp}.
+
+\newpage
+
+\begin{figure}[th!] 
+    \centering
+    \includegraphics[width=0.8\columnwidth]{sections/figures/sing_troj_amp.png} \caption{The gravitational wave amplitude of the Fundamental Resonant Trojan EMRI system and Single EMRI system given $a_{2,0} = a_0, a_{3,0} = a_0, \lambda_2 = 0, \lambda_3 = \pi/3$ where $a_0 = 30 \cdot r_g$. The Fundamental Resonant Trojan EMRI has masses $m_1 = 10^5 M_\odot$ (SMBH) and $m_2 = m_3 = 10 M_\odot$ (1:1 mass ratio M2:M3). The Single EMRI system has masses $(m_1, m_2, m_3) = [10^5, \sqrt{3} \cdot 10, 0] M_\odot$. The single peak shown in this figure occurs at twice the orbital frequency of each system which represents the motion of the stellar-mass black hole(s) co--rotating around the central, supermassive black hole. The initial velocity of $m_2$ in the Single EMRI system is adjusted slightly from the Fundamental Resonant Trojan EMRI $m_2$ to compensate for the differing total masses of these systems. This result displays numerically close agreement between the Fundamental Resonant Trojan EMRI and Single EMRI systems' gravitational wave amplitude.}
+    \label{sing_troj_amp}
+\end{figure}
+
+The resulting gravitational wave amplitude of the Fundamental Resonant Trojan EMRI and Single EMRI systems in Figure \ref{sing_troj_amp} display numerically close agreement in frequency, height, and width. This demonstrates that the gravitational waveforms produced by the non--eccentric Fundamental Resonant Trojan EMRI and Single EMRI systems are indistinguishable. Let us note that given the presented initial conditions, the resulting gravitational waveforms produced identical quantitative signals, with differing amplitude height. This is due to the varying masses of the two systems, causing a difference in orbital period and initial velocity. In order to closely match the frequency of each system, as shown in Figure \ref{sing_troj_amp}, the initial velocity of the Single EMRI system was adjusted to compensate for the differing total masses of these systems using the chirp mass formula from Asada \cite{asada_gravitational_2009}.
+
+Given the results shown in Figure \ref{sing_troj_amp},
+if this non--eccentric Fundamental Resonant Trojan EMRI were detected from the LISA mission, the signal would show a Single EMRI system with $\sqrt{3}$ times the mass of the stellar--mass BH ($m_2$) and $\sqrt{3}$ times as far away from LISA's detection site. This is because the combined mass of the stellar--mass BHs ($m_2$ and $m_3$) in the Fundamental Resonant Trojan EMRI would be double that of the Single EMRI system's stellar--mass BH ($m_2$), and only the motion of a stellar--mass BH around the SMBH is detected. If we somehow knew the distance from the merger, this degeneracy could be broken.
+
+To further analyze the results from Figure \ref{sing_troj_amp}, we simulate the signals expected from LISA's detection for each system. To do so, we calculate the gravitational wave amplitude of each system given various initial separations up to merger. We then combine these separation amplitudes and their frequencies into a contour plot of the gravitational wave normalized amplitude throughout the long--term inspiral evolution of each system.
+
+This process will produce the characteristic gravitational wave signal ``chirp'' expected from LISA's detection. This chirp refers to the increasing frequency and amplitude of a system due to the loss of energy and angular momentum of the inspiral evolution up to merger. The result of these simulations are presented in Figures \ref{sing_contour} and \ref{troj_contour} such that Figure \ref{sing_contour} displays the Single EMRI signal and Figure \ref{troj_contour} shows the Fundamental Resonant Trojan EMRI signal.
+
+\newpage
+
+\begin{figure}[th!] 
+    \centering
+    \includegraphics[width=0.9\columnwidth]{sections/figures/sing_cont_amp.png} \caption{The gravitational wave normalized amplitude contour map of the Single EMRI system given $a_{2,0} = a_0, a_{3,0} = a_0, \lambda_2 = 0, \lambda_3 = \pi/3$ with various initial separations $a_0$ in terms of the gravitational radius $r_g$. The masses of this system are defined as $(m_1, m_2, m_3) = [10^5, 10, 0] M_\odot$. This plot simulates the expected LISA signal given the inspiral evolution up to merger. Note that the initial velocity used to produce this plot corresponds to the Keplerian circular orbit, which is slightly eccentric in 1PN. The frequency axis in this figure demonstrates that this system inspiral falls within the LISA detectable frequency band. This expected signal is nearly indistinguishable from that of the Fundamental Resonant Trojan EMRI system in Figure \ref{troj_contour}.}
+    \label{sing_contour}
+\end{figure}
+
+\newpage
+
+\begin{figure}[th!] 
+    \centering
+    \includegraphics[width=0.9\columnwidth]{sections/figures/troj_cont_amp.png} \caption{The gravitational wave amplitude contour map of the Fundamental Resonant Trojan EMRI system given $a_{2,0} = a_0, a_{3,0} = a_0, \lambda_2 = 0, \lambda_3 = \pi/3$ with various initial separations $a_0$ in terms of the gravitational radius $r_g$. The masses of this system are $m_1 = 10^5 M_\odot$ (SMBH) and $m_2 = m_3 = 10 M_\odot$ (1:1 mass ratio M2:M3). Note that the initial velocity used to produce this plot corresponds to the Keplerian circular orbit, which is slightly eccentric in 1PN. This plot simulates the expected LISA signal given the inspiral evolution up to merger. The frequency axis in this figure demonstrates that this system inspiral falls within the LISA detectable frequency band. This expected signal is nearly indistinguishable from that of the Single EMRI system in Figure \ref{sing_contour}.}
+    \label{troj_contour}
+\end{figure}
+
+\newpage
+
+Figure \ref{sing_contour} and \ref{troj_contour} display nearly imperceptible differences in their normalized expected signals from the LISA mission based on their inspiral evolution up to merger. Let us note that the gradual increase of frequency and amplitude shown in these plots demonstrates each system's loss of energy such that energy loss rate is proportional to the square of the gravitational wave amplitude.
+%The only exception to their agreement is shown in the magnitude of their relative amplitudes, explaining the color intensity variation of each figure. This is because we chose to not adjust the Single EMRI system's initial velocity to exemplify the differing amplitude's due to each systems total mass, prior to this adjustment. By including this initial velocity adjustment, the magnitude of each system's amplitude in Figures \ref{sing_contour} and \ref{troj_contour} would be identical.
+
+To produce each of these of these plots we use an initial velocity that corresponds to the Keplerian circular orbit, which is slightly eccentric in 1PN. Due to this slight eccentricity, we identify four main signals detected. From top to bottom, the first three signals occur at three, two, and one times the orbital frequency of the system over the inspiral evolution. The main signal detected (second signal from the top) that occurs at two times the orbital frequency represents the motion of the stellar--mass BH(s) around the SMBH in each of these EMRI systems. The fourth main signal, located fourth down in each figure, represents the systems' radial frequency evolution such that the ``hook'' right before merger is a common feature of general relativity.
+
+Lastly, we note that the frequency range shown in Figures \ref{sing_contour} and \ref{troj_contour} demonstrate that these system inspirals fall within the LISA detectable frequency band. This implies that both Single and Resonant Trojan EMRI systems will be detectable from the LISA mission.
+
+Based on the nearly identical results shown in Figures \ref{sing_contour} and \ref{troj_contour}, this source comparison test determines that the LISA mission will \textit{not} be able to identify a unique signal produced by a non-eccentric Fundamental Resonant Trojan system compared to the signal produced by a non-eccentric Single EMRI system. In practice, eccentricity will shrink for the Single EMRIs, but grow for the Trojan EMRIs. In the next section, we discuss this research's future planned comparison tests to determine whether LISA will be able to detect unique signals from a Resonant Trojan EMRI given various stable orbital dynamics of the system.

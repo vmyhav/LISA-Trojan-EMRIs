@@ -1,0 +1,88 @@
+such that $G=6.67408 \cdot 10^{-8} cm^3 g^{-1} s^{-2}$ represents the gravitational constant. The resulting $y$ array provide us with a sub-matrix representing the position of each body at every time-step $i$ and a sub-matrix representing the velocity of each body at every time-step $i$. Using this resulting position and velocity sub-matrices, we can then calculate the conservation of energy and angular momentum for the system. The conservation of energy is given by the equation:
+\begin{align}
+    E_i = &- (G (m_1 m_2))/(2 || y_{1,i} - y_{2,i} ||) \nonumber \\
+    &- (G (m_1 m_3))/(2 || y_{1,i} - y_{3,i} ||) \nonumber \\
+    &- (G (m_2 m_3))/(2 || y_{2,i} - y_{3,i} ||) \label{Nenergy}
+\end{align}
+and the conservation of angular momentum is given by the equation:
+\begin{align}
+    AM_i &= (m_1 (y_{1,i} \times \dot{y}_{1,i})) \nonumber \\
+    &+ (m_2 (y_{2,i} \times \dot{y}_{2,i})) \nonumber \\
+    &+ (m_3 (y_{3,i} \times \dot{y}_{3,i})) \label{Nam}
+\end{align}
+After confirming the conservation of energy and angular momentum for the system, we can then proceed with plotting this position matrix overtime, resulting in the position dynamics model of the system.
+
+In order to plot the position dynamics, we must calculate the center of mass and transition the position matrix to a co-rotational frame of reference around the supermassive black hole, body 1. The center of mass is given by the equation:
+\begin{align} \label{cm}
+    cm_i = \frac{m_1 y_{1,i} + m_2 y_{2,i} + m_3 y_{3,i}}{m_1 + m_2 + m_3}
+\end{align}
+and the co-rotational frame of reference is produced by first calculating the angle of one of the stellar-mass black holes, body 2 from that of body 1, the supermassive black hole:
+\begin{align*}
+    \omega_{avg} &= \frac{\sum_i \cos^{-1}((y_{2,i} \cdotp y_{2,i-1}) / (|| y_{2,i} || || y_{2,i-1} ||)}{t_n} \\
+    \implies \theta_i &= -\omega_{avg} t_i
+\end{align*}
+Then, using this resulting angle between body 1 and body 2, we can define a rotational matrix as:
+\begin{align*}
+    R_i = \begin{bmatrix} \cos(\theta_i) & -\sin(\theta_i) & 0 \\ \sin(\theta_i) & \cos(\theta_i) & 0 \\ 0 & 0 & 1 \end{bmatrix}
+\end{align*}
+Then, multiplying our rotational matrix $R$ by our position sub-matrix $y$ at each time-step $i$, we transition to our co-rotational frame of reference:
+\begin{align*} \label{corot}
+    corot_i = R_i \cdot \begin{bmatrix} y_{1,i} \\ y_{2,i} \\ y_{3,i} \end{bmatrix}
+\end{align*}
+
+In order to plot the position dynamics, we must calculate the center of mass and transition the position matrix to a co-rotational frame of reference around the supermassive black hole, body 1. The center of mass is given by the equation:
+\begin{align} \label{cm}
+    cm_i = \frac{m_1 y_{1,i} + m_2 y_{2,i} + m_3 y_{3,i}}{m_1 + m_2 + m_3}
+\end{align}
+and the co-rotational frame of reference is produced by first calculating the angle of one of the stellar-mass black holes, body 2 from that of body 1, the supermassive black hole:
+\begin{align*}
+    \omega_{avg} &= \frac{\sum_i \cos^{-1}((y_{2,i} \cdotp y_{2,i-1}) / (|| y_{2,i} || || y_{2,i-1} ||)}{t_n} \\
+    \implies \theta_i &= -\omega_{avg} t_i
+\end{align*}
+Then, using this resulting angle between body 1 and body 2, we can define a rotational matrix as:
+\begin{align*}
+    R_i = \begin{bmatrix} \cos(\theta_i) & -\sin(\theta_i) & 0 \\ \sin(\theta_i) & \cos(\theta_i) & 0 \\ 0 & 0 & 1 \end{bmatrix}
+\end{align*}
+Then, multiplying our rotational matrix $R$ by our position sub-matrix $y$ at each time-step $i$, we transition to our co-rotational frame of reference:
+\begin{align*} \label{corot}
+    corot_i = R_i \cdot \begin{bmatrix} y_{1,i} \\ y_{2,i} \\ y_{3,i} \end{bmatrix}
+\end{align*}
+We can now use this resulting matrix as our position matrix to plot the position dynamics of this system using the post-Newtonian Three--Body equations of motion (excluding the 2PN term).
+
+In order to plot the position dynamics, we must calculate the center of mass and transition the position matrix to a co-rotational frame of reference around the supermassive black hole, body 1. We can calculate this for the post-Newtonian method using the same calculations used for the Newtonian method (i.e. Eqns \ref{cm}-\ref{corot}). With the resulting center of mass and co-rotational frame of reference position matrix, we can plot the position dynamics of the system using the post-Newtonian Three--Body equations of motion (excluding the 2PN term).
+
+
+
+
+\subsection{Initial Conditions}
+%initial conditions
+To model the Newtonian and post-Newtonian position dynamics previously discussed, we must first declare our variables and initial conditions. Let $(m_1, m_2, m_3) = ([10^5, 10, 10] M_{sun})$. Let $t_0 = 0s$ be our initial time, $t_n = 3.6 \cdot 10^6s$ be our final time, and $h=3.6 \cdot 10^3s$ be our time-step. Through this research, using a variety of initial positions and velocities or momenta, we have determined that there are two main families of orbits based on our position dynamics of the Resonant Trojan EMRI system. We will present both families of orbits and provide their varying initial conditions. For the following analyses of orbital families, we will define a value $a_0 = 1.56 \cdot 10^13 cm$ for the purpose of calculating our initial positions. We will then use this $a_0$ value to define the orbital period of each system as:
+\begin{align} \label{orbitalperiod}
+    P_0 = \sqrt{(4a_0^3\pi^2)/ (G(m_1 + m_2))}
+\end{align}
+and use the orbital period to define $v_0$ as:
+\begin{align} \label{v0eqn}
+    v_0 = (2\pi a_0)/P_0
+\end{align}
+for the purpose of calculating our initial velocities ($\dot{y}$) for the Newtonian systems and the initial momenta ($p$) for the post-Newtonian systems.
+
+For each system, we will redefine the values of $a_{2,0}, a_{3,0},$ and $\lambda_2, \lambda_3$ in the following equations to change our initial conditions to produce the different orbital families. For every system, let our initial positions be defined as:
+\begin{align} \label{initpos}
+    y_{1,0} &= -(m_2 y_{2,0} + m_3 y_{3,0})/ m_1 \\
+    y_{2,0} &= \begin{bmatrix} (a_{2,0}) \cos(\lambda_2), & (a_{2,0}) \sin(\lambda_2), & 0 \end{bmatrix} \\
+    y_{3,0} &= \begin{bmatrix} (a_{3,0}) \cos(\lambda_3), & (a_{3,0}) \sin(\lambda_3), & 0 \end{bmatrix}
+\end{align}
+Let our initial velocities for the Newtonian equations of motion be defined by:
+\begin{align} \label{initvel}
+    \dot{y}_{1,0} &= -(m_2\dot{y}_{2,0} + m_3\dot{y}_{3,0})/m_1 \\
+    \dot{y}_{2,0} &= \begin{bmatrix} -(v_0)\sin(0), & (v_0)\cos(0), & 0 \end{bmatrix} \\
+    \dot{y}_{3,0} &= \begin{bmatrix} -(v_0)\sin(\pi/3), & (v_0)\cos(\pi/3), & 0 \end{bmatrix}
+\end{align} \label{initmomen}
+and let our initial momenta for the post-Newtonian equations of motion be defined by:
+\begin{align}
+    p_{1,0} &= m_1 \dot{y}_{1,0} \\
+    p_{2,0} &= m_2 \dot{y}_{2,0} \\
+    p_{3,0} &= m_3 \dot{y}_{3,0}
+\end{align}
+Let us note that the changes made to produce each orbital family are very minor changes to the initial conditions of the system. This is because the Resonant Trojan EMRI system is very sensitive to initial conditions.
+%Let us also note that we will first discuss the two orbital families and their initial conditions, and then discuss the difference made to the position dynamics of each system based on the use of Newtonian or post-Newtonian equations.

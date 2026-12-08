@@ -1,0 +1,3 @@
+each system’s loss of energy such that energy loss rate is proportional
+to the square of the gravitational wave amplitude
+

@@ -1,0 +1,112 @@
+(apex_kximpy_env) (base) vanessa.myhaver@arm64-apple-darwin20 LISA-Trojan-EMRIs-main % python sma_ecc_tad_cont_freq_loop_long_troj.py
+a0 = 30 * r_g = 442580002300.80005
+Saving data for r0 = 30. Current new_r0 = 30.
+average omega: 0.011785118410716151
+begin kep eqns
+kep eqns done
+/Volumes/NO NAME/research/Python Scripts/LISA-Trojan-EMRIs-main/sma_ecc_tad_cont_freq_loop_long_troj.py:226: RuntimeWarning: invalid value encountered in scalar divide
+  phases = [t/orbits_list[0] for t in time_array]
+/Volumes/NO NAME/research/Python Scripts/LISA-Trojan-EMRIs-main/sma_ecc_tad_cont_freq_loop_long_troj.py:226: RuntimeWarning: divide by zero encountered in scalar divide
+  phases = [t/orbits_list[0] for t in time_array]
+/Volumes/NO NAME/research/Python Scripts/LISA-Trojan-EMRIs-main/sma_ecc_tad_cont_freq_loop_long_troj.py:244: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  plt.legend()
+pn emri troj 200 orbits took 12973.72 seconds from 29.983414151781847 to 30.034363024748842.
+a0 = 30.034363024748842 * r_g = 443086948553.21356
+average omega: 0.011789510818812625
+begin kep eqns
+kep eqns done
+pn emri troj 200 orbits took 12949.29 seconds from 30.02062977350066 to 30.049253690701953.
+a0 = 30.049253690701953 * r_g = 443306625585.6065
+average omega: 0.011792419810999384
+begin kep eqns
+kep eqns done
+pn emri troj 200 orbits took 12781.59 seconds from 30.044048074113153 to 30.060327017194094.
+a0 = 30.060327017194094 * r_g = 443469986681.0855
+average omega: 0.011798919003621844
+begin kep eqns
+kep eqns done
+pn emri troj 200 orbits took 12621.74 seconds from 30.057605948075324 to 29.976362856685036.
+a0 = 29.976362856685036 * r_g = 442231291402.70935
+average omega: 0.011805390782589227
+begin kep eqns
+kep eqns done
+pn emri troj 200 orbits took 12903.11 seconds from 29.99895342529352 to 29.88293667245256.
+a0 = 29.88293667245256 * r_g = 440853006041.6239
+average omega: 0.011808814554795455
+begin kep eqns
+kep eqns done
+pn emri troj 200 orbits took 12871.21 seconds from 29.892172312918632 to 29.891557957603965.
+a0 = 29.891557957603965 * r_g = 440980192988.36206
+average omega: 0.011812377151505337
+begin kep eqns
+kep eqns done
+pn emri troj 200 orbits took 12880.75 seconds from 29.880464727352823 to 29.942286652292157.
+a0 = 29.942286652292157 * r_g = 441728576515.4226
+average omega: 0.011814846352327482
+begin kep eqns
+kep eqns done
+pn emri troj 200 orbits took 12586.09 seconds from 29.92615305028497 to 29.978620702009945.
+a0 = 29.978620702009945 * r_g = 442264600642.3458
+average omega: 0.011822317207108165
+begin kep eqns
+kep eqns done
+pn emri troj 200 orbits took 12746.84 seconds from 29.968657891021444 to 29.987777186119246.
+a0 = 29.987777186119246 * r_g = 442399683200.9512
+average omega: 0.011829427971009955
+begin kep eqns
+kep eqns done
+pn emri troj 200 orbits took 12894.87 seconds from 29.983419254524726 to 29.966618570828544.
+a0 = 29.966618570828544 * r_g = 442087537200.8165
+average omega: 0.011834207234240168
+begin kep eqns
+kep eqns done
+pn emri troj 200 orbits took 12753.17 seconds from 29.98352074106276 to 29.96657949894166.
+a0 = 29.96657949894166 * r_g = 442086960786.2903
+average omega: 0.011832020470210857
+begin kep eqns
+kep eqns done
+pn emri troj 200 orbits took 12663.42 seconds from 29.982929758340006 to 29.846529656369192.
+a0 = 29.846529656369192 * r_g = 440315905466.2258
+average omega: 0.011839410458943024
+begin kep eqns
+kep eqns done
+pn emri troj 200 orbits took 12893.89 seconds from 29.861270147218956 to 29.8273425244301.
+a0 = 29.8273425244301 * r_g = 440032844102.9675
+average omega: 0.011846808261928531
+begin kep eqns
+kep eqns done
+pn emri troj 200 orbits took 12975.46 seconds from 29.819112179231613 to 29.875535033700945.
+a0 = 29.875535033700945 * r_g = 440743812131.7666
+average omega: 0.011850238725853765
+begin kep eqns
+kep eqns done
+pn emri troj 200 orbits took 12688.50 seconds from 29.849417172801246 to 29.915820242760862.
+a0 = 29.915820242760862 * r_g = 441338126395.7141
+average omega: 0.01185348170471004
+begin kep eqns
+kep eqns done
+pn emri troj 200 orbits took 12679.64 seconds from 29.910046089267663 to 29.928430234787786.
+a0 = 29.928430234787786 * r_g = 441524157405.72375
+average omega: 0.011861690803351123
+begin kep eqns
+kep eqns done
+pn emri troj 200 orbits took 12907.51 seconds from 29.926475614204275 to 29.913823418676227.
+a0 = 29.913823418676227 * r_g = 441308667915.44836
+average omega: 0.011867862574531879
+begin kep eqns
+kep eqns done
+pn emri troj 200 orbits took 12664.65 seconds from 29.924224320532954 to 29.897613937845694.
+a0 = 29.897613937845694 * r_g = 441069534846.67267
+average omega: 0.01186442607452643
+begin kep eqns
+^CTraceback (most recent call last):
+  File "/Volumes/NO NAME/research/Python Scripts/LISA-Trojan-EMRIs-main/sma_ecc_tad_cont_freq_loop_long_troj.py", line 224, in <module>
+    sm_axis_list = sma_main_pn(new_r0, time_array, y, dy, stepsizes, n, total_orbits, orbits_list)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/NO NAME/research/Python Scripts/LISA-Trojan-EMRIs-main/pn_emri_ecc_sma_save_long_troj.py", line 620, in main_pn
+    sm_axis_list = keplarian(time, n, position, diff_pos12, diff_pos13, diff_pos23, diff_pos_out, diff_vel_in, diff_vel_out, corot_pos1, corot_pos2, corot_pos3, total_orbits, orbits_list)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/NO NAME/research/Python Scripts/LISA-Trojan-EMRIs-main/pn_emri_ecc_sma_save_long_troj.py", line 251, in keplarian
+    temp_r2_max = max(r12_temp)
+                  ^^^^^^^^^^^^^
+KeyboardInterrupt
